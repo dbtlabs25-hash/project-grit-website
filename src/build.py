@@ -4,7 +4,7 @@ main=open('home.html').read()
 DOMAIN='https://projgrit.com'
 
 def header(active):
-    items=[('index.html#standard','The Standard','home'),('events.html','Events','events'),('founders.html','Founders','founders'),('faq.html','FAQ','faq')]
+    items=[('index.html#standard','The Standard','home'),('app.html','The App','app'),('events.html','Events','events'),('founders.html','Founders','founders'),('faq.html','FAQ','faq')]
     lis=''.join('<li><a href="%s"%s>%s</a></li>'%(h,' aria-current="page"' if k==active else '',t) for h,t,k in items)
     mob=''.join('<a href="%s">%s</a>'%(h,t) for h,t,k in items)
     return '''<a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@ def header(active):
 FOOT='''<footer>
   <div class="f-grid">
     <div class="f-help"><b>Need help right now?</b><p>Call or text <a href="tel:988">988</a>. If it's an emergency, call 911. <a href="help.html">More help</a></p></div>
-    <nav class="f-links" aria-label="Footer"><a href="index.html#standard">The Standard</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav class="f-links" aria-label="Footer"><a href="index.html#standard">The Standard</a><a href="app.html">The App</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     <div class="f-meta"><p><a href="mailto:team@projgrit.com">team@projgrit.com</a></p><p>&copy; 2026 Project Grit LLC</p></div>
   </div>
   <div class="bigmark" aria-hidden="true">GRIT</div>
@@ -32,7 +32,7 @@ FOOT='''<footer>
 
 CTA_BAND='<section class="cta-band"><div class="wrap"><div><p class="eyebrow">Founding 100 &middot; doors open January 1, 2027</p><h2>Get first access.</h2><p class="muted">The waitlist is free. No payment today. The first 100 men who join when checkout opens keep their rate for life.</p></div><a class="btn btn-solid" href="index.html#waitlist">Join the waitlist <span class="arrow" aria-hidden="true">&rarr;</span></a></div></section>'
 def page(fname,title,desc,active,body,joinbar=False):
-    if fname in ('events.html','founders.html','faq.html'): body=body.replace('</main>',CTA_BAND+'\n</main>')
+    if fname in ('events.html','founders.html','faq.html','app.html'): body=body.replace('</main>',CTA_BAND+'\n</main>')
     head='''<!doctype html>
 <html lang="en">
 <head>
@@ -188,16 +188,28 @@ fo='''<main id="main">
 </main>'''
 page('founders.html','Founders | Project Grit','Meet Travis and Branden, the co-founders of Project Grit, a Christian men\'s brotherhood.','founders',fo)
 
+ap='''<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Members only</p>
+  <h1>What\'s inside<br>the app.</h1>
+  <p class="lede muted">Built for an ordinary Tuesday, and an honest record of it two years later. We\'re not therapy, and we never replace it. We\'re the twenty eight days between appointments.</p>
+</div></section>
+<section class="pg"><div class="wrap">
+  <ol class="std-list app-list"><li class="rise"><span class="num">01</span><h2>The Word, every day</h2><p>One verse a day, the same for every man (World English Bible). A short reflection and one thing to do today. Tap Read today and the whole chapter opens. Keep a streak. Keep the verses that hit.</p></li><li class="rise"><span class="num">02</span><h2>The assessment</h2><p>Five areas, eight questions each, about two minutes per area. It scores what you actually did, not how you feel. You get a number, where it fell short, and what to work on. Your points save to your history. Your answers never do.</p></li><li class="rise"><span class="num">03</span><h2>Goals that keep a record</h2><p>Up to three at a time. Pick from 41 presets or build your own. One tap a day when it\'s done. Nothing resets on Monday. Pause a goal and the paused weeks don\'t count against you.</p></li><li class="rise"><span class="num">04</span><h2>Weekly check-in</h2><p>Five sliders, one per area. Thirty seconds. No journal.</p></li><li class="rise"><span class="num">05</span><h2>Progress</h2><p>One number out of 100, every area over time, goals kept by week, and any two months side by side. From the last 7 days to all time.</p></li><li class="rise"><span class="num">06</span><h2>The brotherhood</h2><p>A free meetup the last Friday of every month, open to any man, member or not. First one Friday, February 26, 2027. Add it to your calendar from the app. Plus the private members Facebook group.</p></li><li class="rise"><span class="num">07</span><h2>Reminders you choose <em class="soon">Coming soon</em></h2><p>Morning verse, an evening goal check, a weekly check-in nudge, and meetup reminders. Quiet hours. Off unless you turn them on.</p></li><li class="rise"><span class="num">08</span><h2>Help, one tap away</h2><p>988, Crisis Text Line, SAMHSA, and the Veterans Crisis Line from every screen. No login. We never track who opens it.</p></li><li class="rise"><span class="num">09</span><h2>Private by design</h2><p>Your private data is numbers, dates, and fixed labels. There\'s nowhere to type anything about yourself, on purpose. No other member can see your records. The founders can reach the database as administrators and don\'t browse member records. We never sell data.</p></li><li class="rise"><span class="num">10</span><h2>Built for your phone</h2><p>Add it to your home screen and it opens to your day. Sign in once with an email link or code. No password.</p></li></ol>
+</div></section>
+</main>'''
+page('app.html','The App | Project Grit','What\'s inside the Project Grit app: a daily verse, the five-area assessment, goals that keep a record, a weekly check-in, and your progress over time.','app',ap)
 faqs=[
 ('Do I have to be a Christian?','Project Grit is built on Christian faith and we don\'t hide that. If you\'re curious, skeptical, or haven\'t been to church in years, you\'re welcome here.'),
 ('Is this therapy?','No. It never replaces counseling or professional help. Think of it as what happens in the weeks between appointments: a standard, a scorecard, and men who check on you. If you need help right now, call or text 988.'),
 ('What does it cost?','$9.99 a month or $69.99 a year. The first 100 members keep their price for life.'),
 ('What is the Founding 100?','The first 100 men to join lock in their price for as long as they stay a member. When the price goes up later, theirs doesn\'t.'),
-('What do I get as a member?','The Project Grit app, the five-pillar scorecard, your own custom tracker, an onboarding call with a founder, a welcome patch, and the private members Facebook group.'),
+('What do I get as a member?','The app (daily verse, five-area assessment, goals that keep a record, weekly check-in, and your progress over time), an onboarding call with a founder, a welcome patch, and the private members Facebook group.'),
 ('Who can join?','Men 18 and up, wherever you live.'),
 ('Where does the community happen?','Online, in the app and a private members Facebook group. Plus an in-person meetup the last Friday of every month, starting February 26, 2027.'),
 ('How does the scorecard work?','When you join, you score yourself on all five pillars based on what you actually did in the last 7 to 30 days. It\'s built to be honest, not flattering. You retake it over time and watch where you move.'),
-('What is the custom tracker?','Alongside the five-pillar score, you set your own counters for whatever you\'re personally working on. The standard is the same for every man. What you track is your call.'),
+('How do goals work?','Pick up to three at a time, from 41 presets or built your own way. One tap a day when it\'s done. Nothing resets on Monday, and every day you did it stays on your record.'),
+('Is the app therapy?','No. We\'re not therapy, and we never replace it. We\'re the twenty eight days between appointments.'),
 ('Who sees my data?','Your scores and trackers are private. The scorecard on this website does not save or send anything.'),
 ('When is the first meetup?','Friday, February 26, 2027. After that, the last Friday of every month. Time and location will be announced.'),
 ('Do I have to be a member to come to a meetup?','No. Meetups are free and open to any man.'),

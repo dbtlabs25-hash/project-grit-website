@@ -1,7 +1,7 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 const src=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 (async()=>{const b=await chromium.launch(); const all={};
-for(const w of [390,1440]) for(const p of ['index.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html']){
+for(const w of [390,1440]) for(const p of ['index.html','app.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html']){
  const pg=await b.newPage({viewport:{width:w,height:900}}); await pg.goto('http://localhost:8765/'+p);
  const H=await pg.evaluate(()=>document.body.scrollHeight); for(let y=0;y<H;y+=700){await pg.evaluate(y=>scrollTo(0,y),y);await pg.waitForTimeout(10);} await pg.waitForTimeout(1200);
  await pg.addScriptTag({content:src});

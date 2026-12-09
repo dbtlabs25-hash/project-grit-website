@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
  // internal links + anchors
  let pg=await b.newPage({viewport:{width:1440,height:900}});
  const links=new Set();
- for(const p of ['index.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html']){
+ for(const p of ['index.html','app.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html']){
    await pg.goto(base+p); (await pg.$$eval('a[href]',as=>as.map(a=>a.getAttribute('href')))).forEach(h=>links.add(p+'|'+h));
  }
  let broken=[];

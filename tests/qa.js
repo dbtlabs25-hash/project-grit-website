@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs=require('fs');
-const pages=['index.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html'];
+const pages=['index.html','app.html','events.html','founders.html','faq.html','help.html','privacy.html','terms.html','404.html'];
 const widths=[375,390,430,768,1024,1440];
 (async()=>{const b=await chromium.launch(); let fails=[];
  for(const p of pages){ for(const w of widths){
