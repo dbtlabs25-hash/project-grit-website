@@ -33,7 +33,7 @@
     <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
-<nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile"><a href="index.html#standard">The Standard</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a class="btn btn-solid" href="index.html#waitlist">Join the Founding 100</a></nav>
+<nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile"><a href="index.html#standard">The Standard</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a class="btn btn-solid" href="index.html#waitlist">Get first access</a></nav>
 <main id="main">
 
 <!-- HERO: typography first. Photo slot ready in .hero-media -->
@@ -48,13 +48,13 @@
     <div class="hero-foot">
       <p class="hero-lede"><strong>Project Grit is a Christian brotherhood for men.</strong> Five areas of life. One standard. A brotherhood of men who hold each other to it, wherever you live.</p>
       <div class="ctas">
-        <a class="btn btn-solid" href="#waitlist">Join the Founding 100 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-solid" href="#waitlist">Get first access <span class="arrow" aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-line" href="#score">Try the scorecard</a>
       </div>
     </div>
   </div>
   <div class="ruler" aria-live="off">
-    <span><em>Founding 100</em><b id="spots">100</b> of 100 open</span>
+    <span><em>Founding 100</em><b>Rate locked for life</b></span>
     <span><em>Doors open in</em><b id="countdown">January 1, 2027</b></span>
     <span><em>First meetup</em><b id="nextShort">Feb 26, 2027</b></span>
   </div>
@@ -100,53 +100,53 @@
     <p class="label">The scorecard &middot; a sample</p>
     <h2>Score yourself.<br>Be honest.</h2>
     <p class="lede">Answer for the last 7 days, not a normal week. Nobody sees this but you.</p>
-    <p class="note">Five real questions from the member assessment. Example answers are loaded. Tap your own.</p>
+    <p class="note">Five real questions from the member assessment. The answers start on an example. Tap your own and the score updates.</p>
   </div>
   <div class="inst-body">
     <form class="quiz" id="quiz" onsubmit="return false">
       <fieldset class="q" data-q="body" data-name="Body" data-pts="0,2,4,7,10,12,14,15">
-        <legend><span class="q-p">Body</span><span class="q-pts"><b id="p-body">0</b> / 15</span></legend>
+        <legend><span class="q-p">Body</span><span class="q-pts"><b id="p-body">7</b> / 15</span></legend>
         <p class="q-t">In the last 7 days, how many days did you do 30 or more minutes of physical activity that got you breathing hard or sweating? Workouts, running, hard yard work, a fast walk all count. Your job only counts if it left you sore.</p>
         <div class="picks" role="radiogroup" aria-label="Body, days"><label class="pick"><input type="radio" name="body" value="0"><span>0</span></label><label class="pick"><input type="radio" name="body" value="1"><span>1</span></label><label class="pick"><input type="radio" name="body" value="2"><span>2</span></label><label class="pick"><input type="radio" name="body" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="body" value="4"><span>4</span></label><label class="pick"><input type="radio" name="body" value="5"><span>5</span></label><label class="pick"><input type="radio" name="body" value="6"><span>6</span></label><label class="pick"><input type="radio" name="body" value="7"><span>7</span></label></div>
         <p class="q-u">Days</p>
       </fieldset>
       <fieldset class="q" data-q="faith" data-name="Faith" data-pts="0,3,5,8,10,12,14,15">
-        <legend><span class="q-p">Faith</span><span class="q-pts"><b id="p-faith">0</b> / 15</span></legend>
+        <legend><span class="q-p">Faith</span><span class="q-pts"><b id="p-faith">8</b> / 15</span></legend>
         <p class="q-t">In the last 7 days, how many days did you open the Bible and read it? A verse on your phone counts if you actually read it and thought about it. Scrolling past one does not.</p>
         <div class="picks" role="radiogroup" aria-label="Faith, days"><label class="pick"><input type="radio" name="faith" value="0"><span>0</span></label><label class="pick"><input type="radio" name="faith" value="1"><span>1</span></label><label class="pick"><input type="radio" name="faith" value="2"><span>2</span></label><label class="pick"><input type="radio" name="faith" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="faith" value="4"><span>4</span></label><label class="pick"><input type="radio" name="faith" value="5"><span>5</span></label><label class="pick"><input type="radio" name="faith" value="6"><span>6</span></label><label class="pick"><input type="radio" name="faith" value="7"><span>7</span></label></div>
         <p class="q-u">Days</p>
       </fieldset>
       <fieldset class="q" data-q="money" data-name="Finances &amp; Career" data-choice="1">
-        <legend><span class="q-p">Finances &amp; Career</span><span class="q-pts"><b id="p-money">0</b> / 15</span></legend>
+        <legend><span class="q-p">Finances &amp; Career</span><span class="q-pts"><b id="p-money">10</b> / 15</span></legend>
         <p class="q-t">In the last 30 days, did you spend more than you brought in? Count all of it. Cards, cash, the thing you told yourself was an investment.</p>
         <div class="opts" role="radiogroup" aria-label="Finances and Career"><label class="opt"><input type="radio" name="money" value="0"><span><i>A</i>Yes, and it's been that way for a while.</span></label><label class="opt"><input type="radio" name="money" value="5"><span><i>B</i>Yes, these 30 days. Something came up.</span></label><label class="opt"><input type="radio" name="money" value="10" checked><span><i>C</i>About even.</span></label><label class="opt"><input type="radio" name="money" value="15"><span><i>D</i>No. Less went out than came in.</span></label></div>
       </fieldset>
       <fieldset class="q" data-q="rel" data-name="Relationships" data-pts="0,4,8,11,15,15,15,15">
-        <legend><span class="q-p">Relationships</span><span class="q-pts"><b id="p-rel">0</b> / 15</span></legend>
+        <legend><span class="q-p">Relationships</span><span class="q-pts"><b id="p-rel">11</b> / 15</span></legend>
         <p class="q-t">In the last 7 days, how many days did you give your wife, or the woman you're serious about, at least 15 minutes with no phone, no screen, no kids in the room? Sitting in the truck talking counts. Watching a show together does not. No wife, nobody serious? Count the days you gave 15 minutes like that to the person closest to you.</p>
         <div class="picks" role="radiogroup" aria-label="Relationships, days"><label class="pick"><input type="radio" name="rel" value="0"><span>0</span></label><label class="pick"><input type="radio" name="rel" value="1"><span>1</span></label><label class="pick"><input type="radio" name="rel" value="2"><span>2</span></label><label class="pick"><input type="radio" name="rel" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="rel" value="4"><span>4</span></label><label class="pick"><input type="radio" name="rel" value="5"><span>5</span></label><label class="pick"><input type="radio" name="rel" value="6"><span>6</span></label><label class="pick"><input type="radio" name="rel" value="7"><span>7</span></label></div>
         <p class="q-u">Days</p>
       </fieldset>
       <fieldset class="q" data-q="disc" data-name="Discipline &amp; Character" data-pts="0,4,4,7,10,12,15,15">
-        <legend><span class="q-p">Discipline &amp; Character</span><span class="q-pts"><b id="p-disc">0</b> / 15</span></legend>
+        <legend><span class="q-p">Discipline &amp; Character</span><span class="q-pts"><b id="p-disc">7</b> / 15</span></legend>
         <p class="q-t">In the last 7 days, how many days did you do the one thing you've told yourself you'll do every day? Whatever it is. The workout, the reading, the early alarm, the prayer. If you don't have one, that's a 0.</p>
         <div class="picks" role="radiogroup" aria-label="Discipline &amp; Character, days"><label class="pick"><input type="radio" name="disc" value="0"><span>0</span></label><label class="pick"><input type="radio" name="disc" value="1"><span>1</span></label><label class="pick"><input type="radio" name="disc" value="2"><span>2</span></label><label class="pick"><input type="radio" name="disc" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="disc" value="4"><span>4</span></label><label class="pick"><input type="radio" name="disc" value="5"><span>5</span></label><label class="pick"><input type="radio" name="disc" value="6"><span>6</span></label><label class="pick"><input type="radio" name="disc" value="7"><span>7</span></label></div>
         <p class="q-u">Days</p>
       </fieldset>
-      <p class="fine">A sample of the full assessment members take in the app. Nothing you tap here is saved or sent.</p>
+      <p class="fine">An illustration, not a diagnosis. A sample of the full assessment members take in the app. Nothing you tap here is saved or sent.</p>
     </form>
     <div class="readout">
-      <div class="read" id="scoreRead" role="status" aria-live="polite"><span class="big" id="total">0</span><span class="of">/ 100<br>Sample Grit score</span></div>
+      <div class="read" id="scoreRead" role="status" aria-live="polite"><span class="big" id="total">57</span><span class="of">/ 100<br>Example score</span></div>
       <div class="bars" aria-hidden="true">
-        <div class="bar" data-for="body"><i></i><span>Body</span></div>
-        <div class="bar" data-for="faith"><i></i><span>Faith</span></div>
-        <div class="bar" data-for="money"><i></i><span>Finances</span></div>
-        <div class="bar" data-for="rel"><i></i><span>Relations</span></div>
-        <div class="bar" data-for="disc"><i></i><span>Discipline</span></div>
+        <div class="bar low" data-for="body" style="--v:46.7%"><i></i><span>Body</span></div>
+        <div class="bar" data-for="faith" style="--v:53.3%"><i></i><span>Faith</span></div>
+        <div class="bar" data-for="money" style="--v:66.7%"><i></i><span>Finances</span></div>
+        <div class="bar" data-for="rel" style="--v:73.3%"><i></i><span>Relations</span></div>
+        <div class="bar" data-for="disc" style="--v:46.7%"><i></i><span>Discipline</span></div>
       </div>
-      <p class="verdict" id="verdict"></p>
-      <p class="tip" id="tip"></p>
-      <div class="next-step"><p>Members take the full assessment in the app, all five pillars, eight questions each.</p><a class="btn btn-solid" href="#waitlist">Hold my Founding 100 spot <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+      <p class="verdict" id="verdict">Weakest area: <span class="weak">Body</span></p>
+      <p class="tip" id="tip">Thirty minutes. Today. A fast walk counts.</p>
+      <div class="next-step"><p>Members take the full assessment in the app, all five pillars, eight questions each.</p><a class="btn btn-solid" href="#waitlist">Get first access <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
     </div>
   </div>
 </section>
@@ -200,7 +200,7 @@
       <div><dt>Time</dt><dd class="tba">Time to be announced</dd></div>
       <div><dt>Place</dt><dd class="tba">Location to be announced</dd></div>
       <div><dt>Cost</dt><dd class="ok">Free</dd></div>
-      <div><dt>Every quarter</dt><dd class="ok">A guest speaker and a service project</dd></div>
+      <div><dt>Also planned</dt><dd>Quarterly guest speakers and service projects, dates to come</dd></div>
     </dl>
     <div class="dates rise" id="dates" aria-label="Upcoming meetup dates"></div>
     <form class="form ev-form rise" name="events" method="POST" data-netlify="true" netlify-honeypot="company" data-success="Done. We'll email you when the time and place are set.">
@@ -211,6 +211,7 @@
       <div class="ev-row"><div class="field"><label for="ev-home-email">Email</label><input id="ev-home-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
       <button class="btn btn-solid" type="submit" data-label="Tell me" data-done="You're set">Tell me</button></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
+      <p class="fine agree">We only use your email for meetup updates.</p>
     </form>
   </div>
 </section>
@@ -236,6 +237,22 @@
 </section>
 -->
 
+<!-- MEMBERSHIP VALUE: what a member's week looks like (confirmed features only) -->
+<section class="value" id="membership">
+  <div class="v-head rise">
+    <p class="label">Membership</p>
+    <h2>What membership<br>looks like.</h2>
+    <p class="lede">Nothing here does the work for you. It keeps the standard in front of you and men around you who notice.</p>
+  </div>
+  <ol class="v-list">
+    <li class="rise"><span class="v-when">Every morning</span><div><h3>A verse to start the day</h3><p>Scripture in the app before the day gets loud.</p></div></li>
+    <li class="rise"><span class="v-when">When you score</span><div><h3>The five-pillar assessment</h3><p>Honest questions about what you actually did. Your scores are private, and you can see where you've moved over time.</p></div></li>
+    <li class="rise"><span class="v-when">Every day</span><div><h3>Your brothers</h3><p>The private members Facebook group. Men working on the same five things you are.</p></div></li>
+    <li class="rise"><span class="v-when">Once a month</span><div><h3>In the same room</h3><p>A free meetup the last Friday of every month, starting February 26, 2027.</p></div></li>
+    <li class="rise"><span class="v-when">When you join</span><div><h3>A call and a patch</h3><p>A short onboarding call with one or both founders, and your welcome patch.</p></div></li>
+  </ol>
+</section>
+
 <!-- FOUNDING 100 -->
 <section class="founding" id="join">
   <div class="f-roster rise">
@@ -243,11 +260,11 @@
     <h2>The first<br>hundred.</h2>
     <p class="lede">The first 100 men lock their price for life. When the price goes up, yours doesn't.</p>
     <div class="roster" id="roster" aria-hidden="true"></div>
-    <p class="roster-cap"><b>100</b> of 100 places open. Doors open January 1, 2027.</p>
+    <p class="roster-cap">100 places at the founding rate. Checkout opens January 1, 2027.</p>
   </div>
   <div class="f-ledger rise">
     <p class="label">Less than a lunch. Every month.</p>
-    <p class="reserve"><b>Reserving is free.</b> Nobody pays anything until checkout opens January 1, 2027. Hold your spot now, then choose to join at launch.</p>
+    <p class="reserve"><b>The waitlist is free and isn't a purchase.</b> When checkout opens January 1, 2027, the waitlist hears first. The founding rate goes to the first 100 men who join.</p>
     <a class="lg" href="#waitlist" data-plan="monthly">
       <span class="lg-name">Monthly</span><span class="lg-amt">$9.99<small>/ month</small></span>
       <span class="lg-note">Billed monthly once checkout opens.</span>
@@ -266,10 +283,10 @@
 <section class="hold" id="waitlist">
   <div class="hold-head rise">
     <p class="label">Founding 100 &middot; doors open January 1, 2027</p>
-    <h2>Hold your<br>spot.</h2>
-    <p class="lede">This is a waitlist, not a purchase. Put your name down now and you'll be first in line for a Founding 100 rate, locked for life, when checkout opens January 1, 2027. No payment today.</p>
+    <h2>Get first<br>access.</h2>
+    <p class="lede">This is a waitlist, not a purchase. Put your name down and you'll hear first when checkout opens January 1, 2027. The first 100 men who join lock their rate for life. No payment today.</p>
   </div>
-  <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You're on the list. We'll email you before doors open January 1.">
+  <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You're on the list. We'll email you before checkout opens January 1, 2027. Nothing has been charged.">
     <input type="hidden" name="form-name" value="waitlist">
     <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <div class="two">
@@ -284,7 +301,7 @@
     </div>
     <label class="check"><input type="checkbox" name="meetup_updates" value="yes" checked> Send me meetup updates too</label>
     <label class="check"><input type="checkbox" name="age_18" value="yes" required> I'm 18 or older</label>
-    <button class="btn btn-solid" type="submit" data-label="Hold my spot" data-done="Spot held">Hold my spot <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <button class="btn btn-solid" type="submit" data-label="Join the waitlist" data-done="You're on the list">Join the waitlist <span class="arrow" aria-hidden="true">&rarr;</span></button>
     <p class="form-msg" role="status" aria-live="polite"></p>
     <p class="fine agree">By joining the waitlist you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
   </form>
@@ -313,7 +330,7 @@
   <p class="label rise">Launching January 1, 2027</p>
   <h2 class="final-h"><span class="ln"><span>The standard</span></span><span class="ln"><span>doesn't move.</span></span><span class="the-line" aria-hidden="true"></span><span class="ln"><span><em>You do.</em></span></span></h2>
   <div class="ctas rise">
-    <a class="btn btn-solid" href="#waitlist">Join the Founding 100 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-solid" href="#waitlist">Get first access <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <a class="btn btn-line" href="#score">Not ready? Try the scorecard.</a>
   </div>
 </section>
@@ -328,7 +345,7 @@
   </div>
   <div class="bigmark" aria-hidden="true">GRIT</div>
 </footer>
-<aside class="joinbar" id="joinbar" aria-label="Quick join"><a class="btn btn-solid" href="#waitlist">Join the Founding 100</a></aside>
+<aside class="joinbar" id="joinbar" aria-label="Quick join"><a class="btn btn-solid" href="#waitlist">Get first access</a></aside>
 <script src="site.js" defer></script>
 </body>
 </html>
