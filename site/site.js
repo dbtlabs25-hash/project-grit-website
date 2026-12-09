@@ -1,0 +1,242 @@
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){return document.getElementById(id)}
+
+  /* ---- mobile menu: opens, closes on Escape or link tap, keeps keyboard focus inside while open ---- */
+  var mt=$('menuToggle'), mm=$('mobileMenu');
+  if(mt&&mm){
+    var setMenu=function(open,refocus){
+      if(open){mm.removeAttribute('hidden');}else{mm.setAttribute('hidden','');}
+      mt.setAttribute('aria-expanded',open?'true':'false');mt.setAttribute('aria-label',open?'Close menu':'Open menu');
+      document.body.classList.toggle('menu-open',open);
+      var ic=mt.querySelector('path'); if(ic) ic.setAttribute('d',open?'M6 6l12 12M18 6L6 18':'M4 8h16M4 16h16');
+      if(open){var first=mm.querySelector('a'); if(first) first.focus();}
+      else if(refocus){mt.focus();}
+    };
+    mt.addEventListener('click',function(){setMenu(mm.hasAttribute('hidden'),true);});
+    mm.addEventListener('click',function(e){if(e.target.closest('a')) setMenu(false,false);});
+    addEventListener('keydown',function(e){
+      if(mm.hasAttribute('hidden')) return;
+      if(e.key==='Escape'){setMenu(false,true);return;}
+      if(e.key==='Tab'){
+        var items=[mt].concat([].slice.call(mm.querySelectorAll('a')));
+        var i=items.indexOf(document.activeElement);
+        if(e.shiftKey&&i<=0){e.preventDefault();items[items.length-1].focus();}
+        else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}
+        else if(i===-1){e.preventDefault();items[0].focus();}
+      }
+    });
+  }
+
+  /* ---- page ready: hero type entrance, nav state ---- */
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('ready')})});
+  var navEl=document.querySelector('.nav');
+  if(navEl){var navCheck=function(){navEl.classList.toggle('solid',scrollY>40)};addEventListener('scroll',navCheck,{passive:true});navCheck();}
+
+  /* ---- roster of 100 ---- */
+  var ro=$('roster'); if(ro){var h='';for(var r=0;r<100;r++)h+='<i></i>';ro.innerHTML=h;}
+
+  /* ---- reveal on scroll ---- */
+  var rises=[].slice.call(document.querySelectorAll('.rise,.final-h'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    rises.forEach(function(el){var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('in'); else io.observe(el);});
+  } else rises.forEach(function(el){el.classList.add('in')});
+  setTimeout(function(){rises.forEach(function(el){el.classList.add('in')})},4000);
+
+  /* ---- GRIT sequence: the word nearest the middle of the screen lights its letter ---- */
+  var words=[].slice.call(document.querySelectorAll('#acro li'));
+  var letters=[].slice.call(document.querySelectorAll('.m-stage span'));
+  if(words.length){
+    var cur=-1;
+    var seq=function(){
+      var mid=innerHeight*0.5, best=0, bd=1e9;
+      words.forEach(function(li,i){var r=li.getBoundingClientRect(), d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=i;}});
+      if(best!==cur){cur=best;
+        words.forEach(function(li,i){li.classList.toggle('on',i===best)});
+        letters.forEach(function(sp,i){sp.classList.toggle('on',i===best)});}
+    };
+    addEventListener('scroll',seq,{passive:true}); addEventListener('resize',seq); seq();
+  }
+
+  /* ---- timeline line fills as you read it ---- */
+  var tl=$('tl');
+  if(tl){
+    var tlFill=function(){var r=tl.getBoundingClientRect(), p=(innerHeight*0.6-r.top)/r.height; tl.style.setProperty('--fill',Math.max(0,Math.min(1,p)).toFixed(3));};
+    addEventListener('scroll',tlFill,{passive:true}); tlFill();
+  }
+
+  /* ---- gentle parallax on photo frames ---- */
+  var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
+  if(px.length&&!reduce){
+    var pxRun=function(){px.forEach(function(el){var r=el.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+      var c=(r.top+r.height/2-innerHeight/2)/innerHeight; el.style.transform='translate3d(0,'+(c*-6).toFixed(2)+'%,0)';});};
+    addEventListener('scroll',pxRun,{passive:true}); pxRun();
+  }
+
+  /* ---- meetups: last Friday of each month ---- */
+  function lastFriday(y,m){var d=new Date(y,m+1,0); while(d.getDay()!==5) d.setDate(d.getDate()-1); return d;}
+  /* meetups start Friday, February 26, 2027. Nothing before that date is ever shown. */
+  var FIRST=new Date(2027,1,26);
+  function upcoming(n){
+    var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    if(today<FIRST) today=FIRST;
+    var out=[], y=today.getFullYear(), m=today.getMonth();
+    while(out.length<n){var f=lastFriday(y,m); if(f>=today) out.push(f); m++; if(m>11){m=0;y++;}}
+    return out;
+  }
+  var fridays=upcoming(6);
+  var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var NB='\u00a0';
+  var monL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var nx=fridays[0];
+  var isFirst=nx.getTime()===FIRST.getTime();
+  if($('nextDate')) $('nextDate').innerHTML='<b>'+mon[nx.getMonth()]+' '+nx.getDate()+'</b><span>'+(isFirst?'First meetup':'Next meetup')+'<br>Friday, '+monL[nx.getMonth()]+' '+nx.getDate()+', '+nx.getFullYear()+'</span>';
+  if($('nextShort')) $('nextShort').textContent=mon[nx.getMonth()]+NB+nx.getDate()+','+NB+nx.getFullYear();
+  if($('dates')) $('dates').innerHTML=fridays.map(function(d){return '<span>'+mon[d.getMonth()]+' '+d.getDate()+'</span>'}).join('');
+  if($('dateList')) $('dateList').innerHTML=fridays.map(function(d){return '<li><b>'+mon[d.getMonth()]+' '+d.getDate()+'</b><span>Friday, '+monL[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+'</span></li>'}).join('');
+
+  /* ---- countdown to launch ---- */
+  var cd=$('countdown');
+  if(cd){
+    var launch=new Date(Date.UTC(2027,0,1,6,0,0)); /* midnight Jan 1, 2027, America/Chicago (CST, UTC-6) */
+    var tick=function(){
+      var ms=launch-new Date();
+      if(ms<=0){cd.textContent='Doors are open';return;}
+      var d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), mi=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3);
+      cd.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(mi).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
+    };
+    tick(); setInterval(tick,1000);
+  }
+
+  /* ---- scorecard: five real questions, each worth up to 15, total out of 75 shown out of 100 ---- */
+  var quiz=$('quiz');
+  if(quiz){
+    var totalEl=$('total'), verdict=$('verdict'), tipEl=$('tip');
+    var tips={body:'Thirty minutes. Today. A fast walk counts.',
+      faith:'Start with one chapter a day.',
+      money:"Find the one thing that put you over. There's usually one. Cut that one.",
+      rel:'Tonight. Fifteen minutes. Phone in the other room. Ask her one question and listen to the whole answer.',
+      disc:"Pick one. Make it small enough that you can't fail it. Do it tomorrow before you touch the phone."};
+    var qs=[].slice.call(quiz.querySelectorAll('fieldset.q'));
+    var shown=0;
+    var animateNum=function(to){
+      if(reduce){totalEl.textContent=to;shown=to;return;}
+      var from=shown, t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/450), v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+        totalEl.textContent=v; if(p<1) requestAnimationFrame(step); else shown=to;})(t0);
+    };
+    var pointsFor=function(q){
+      var sel=q.querySelector('input:checked'); if(!sel) return 0;
+      var v=+sel.value;
+      if(q.hasAttribute('data-choice')) return v;
+      return +q.getAttribute('data-pts').split(',')[v];
+    };
+    var update=function(){
+      var sum=0, low=null, lowP=99, pts={};
+      qs.forEach(function(q){
+        var id=q.getAttribute('data-q'), p=pointsFor(q); pts[id]=p; sum+=p;
+        $('p-'+id).textContent=p;
+        if(p<lowP){lowP=p;low=q;}
+      });
+      var score=Math.round(sum/75*100);
+      animateNum(score);
+      var allEven=qs.every(function(q){return pts[q.getAttribute('data-q')]===pts[qs[0].getAttribute('data-q')]});
+      [].slice.call(document.querySelectorAll('.bar')).forEach(function(b){
+        var id=b.getAttribute('data-for'); b.style.setProperty('--v',(pts[id]/15*100).toFixed(1)+'%');
+        b.classList.toggle('low',!allEven&&low&&id===low.getAttribute('data-q'));
+      });
+      if(allEven&&lowP===15){verdict.textContent='Full marks across the board. Now help another man.';tipEl.textContent='';}
+      else if(allEven){verdict.textContent='Even across the board. Start with one.';tipEl.textContent=tips.body;}
+      else{var lid=low.getAttribute('data-q');
+        verdict.innerHTML='Weakest area: <span class="weak">'+low.getAttribute('data-name')+'</span>';
+        tipEl.textContent=tips[lid];}
+    };
+    quiz.addEventListener('change',update); update();
+  }
+
+  /* ---- plan picker on the waitlist form follows the button you tapped ---- */
+  [].slice.call(document.querySelectorAll('[data-plan]')).forEach(function(a){
+    a.addEventListener('click',function(){var sel=$('wl-plan'); if(sel) sel.value=a.getAttribute('data-plan');});
+  });
+
+  /* ---- forms: Netlify Forms, submitted in place, with clear inline errors ---- */
+  var errText=function(i){
+    if(i.validity.valueMissing) return i.type==='checkbox'?'Check this box to continue.':'This one is required.';
+    if(i.validity.typeMismatch&&i.type==='email') return 'That email doesn\'t look right. Check it and try again.';
+    return 'Check this one.';
+  };
+  var setErr=function(i,msg){
+    var host=i.closest('.field')||i.closest('.check')||i.parentNode, id=(i.id||i.name)+'-err', el=document.getElementById(id);
+    if(msg){
+      if(!el){el=document.createElement('p');el.className='err';el.id=id;el.setAttribute('aria-live','polite');host.appendChild(el);}
+      el.textContent=msg; i.setAttribute('aria-invalid','true'); i.setAttribute('aria-describedby',id);
+    }else if(el){el.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');}
+  };
+  [].slice.call(document.querySelectorAll('form[data-netlify]')).forEach(function(f){
+    f.setAttribute('novalidate','');
+    var fields=[].slice.call(f.querySelectorAll('input:not([type=hidden]):not([name=company]),select'));
+    fields.forEach(function(i){
+      var ev=i.type==='checkbox'?'change':'blur';
+      i.addEventListener(ev,function(){ if(i.getAttribute('aria-invalid')) setErr(i,i.checkValidity()?'':errText(i)); });
+      i.addEventListener('input',function(){ if(i.getAttribute('aria-invalid')&&i.checkValidity()) setErr(i,''); });
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var msg=f.querySelector('.form-msg'), btn=f.querySelector('button[type=submit]');
+      var bad=fields.filter(function(i){var ok=i.checkValidity(); setErr(i,ok?'':errText(i)); return !ok;});
+      if(bad.length){ msg.textContent=''; bad[0].focus(); return; }
+      btn.disabled=true; btn.textContent='Sending...';
+      var body=new URLSearchParams(new FormData(f)).toString();
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+        .then(function(r){if(!r.ok) throw new Error(r.status);
+          f.reset(); f.classList.add('sent');
+          msg.textContent=f.getAttribute('data-success')||'Got it. We will be in touch.';
+          msg.setAttribute('tabindex','-1'); msg.focus({preventScroll:true});
+          btn.textContent=btn.getAttribute('data-done')||'Sent';
+        })
+        .catch(function(){
+          btn.disabled=false; btn.textContent=btn.getAttribute('data-label')||'Send';
+          msg.textContent='That did not go through. Try again, or email team@projgrit.com.';
+        });
+    });
+  });
+
+  /* ---- sticky join bar: shows after the hero, hides near the sign-up form, the footer, and while typing ---- */
+  var bar=$('joinbar'), hero=$('top');
+  if(bar&&hero){
+    var avoid=[].slice.call(document.querySelectorAll('#waitlist,#join,footer,.next-step,.cta-band,.final'));
+    var typing=false;
+    var barCheck=function(){
+      var past=hero.getBoundingClientRect().bottom<0;
+      var near=avoid.some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});
+      bar.classList.toggle('show',past&&!near&&!typing);
+    };
+    document.addEventListener('focusin',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){typing=true;barCheck();}});
+    document.addEventListener('focusout',function(){typing=false;setTimeout(barCheck,50);});
+    addEventListener('scroll',barCheck,{passive:true}); addEventListener('resize',barCheck); barCheck();
+  }
+
+  /* ---- a few embers in the hero only ---- */
+  var cv=$('embers'); if(!cv||reduce) return;
+  var host=cv.parentNode, ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(devicePixelRatio||1,2), parts=[], live=true;
+  function size(){W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size(); addEventListener('resize',size);
+  function spawn(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*1.3+.4,vy:-(Math.random()*.35+.15),vx:(Math.random()-.5)*.2,life:Math.random()*.5+.3,ph:Math.random()*6.28}}
+  var N=Math.round(Math.min(26,Math.max(12,W/50))); for(var k=0;k<N;k++) parts.push(spawn(true));
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){live=es[0].isIntersecting; if(live) requestAnimationFrame(draw);}).observe(host);}
+  function draw(){
+    if(!live) return;
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p,i){
+      p.y+=p.vy; p.x+=p.vx+Math.sin((p.y+p.ph*40)/70)*.12;
+      var fade=Math.max(0,Math.min(1,p.y/H))*p.life;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle='rgba(214,170,110,'+(fade*.7).toFixed(3)+')'; ctx.fill();
+      if(p.y<-10) parts[i]=spawn(false);
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();

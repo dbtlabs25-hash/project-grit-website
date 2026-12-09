@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Grit | Christian Men's Brotherhood</title>
+<meta name="description" content="A Christian brotherhood for men, wherever you live. Five areas of life, one standard, and brothers who hold you to it. Founding 100 opens January 1, 2027.">
+<meta property="og:title" content="Project Grit | Christian Men's Brotherhood">
+<meta property="og:description" content="A Christian brotherhood for men, wherever you live. Five areas of life, one standard, and brothers who hold you to it. Founding 100 opens January 1, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://projgrit.com/">
+<meta property="og:image" content="https://projgrit.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D0E">
+<link rel="canonical" href="https://projgrit.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bsd-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <!-- WORDMARK PLACEHOLDER: swap for the real logo when it's final -->
+    <a class="wm" href="index.html"><small>Project</small> <b>Grit</b></a>
+    <nav aria-label="Main"><ul><li><a href="index.html#standard" aria-current="page">The Standard</a></li><li><a href="events.html">Events</a></li><li><a href="founders.html">Founders</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="btn btn-solid" href="index.html#waitlist">Join</a>
+    <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile"><a href="index.html#standard">The Standard</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a class="btn btn-solid" href="index.html#waitlist">Join the Founding 100</a></nav>
+<main id="main">
+
+<!-- HERO: typography first. Photo slot ready in .hero-media -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true"><!-- PHOTO SLOT: add <img src="img/hero.jpg" alt=""> here when real photos arrive --></div>
+  <div class="hero-light" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-vert" aria-hidden="true">G<span class="ci">R</span>IT</div>
+  <div class="hero-inner">
+    <p class="kicker"><span>Christian brotherhood</span><span>Five pillars</span><span>Est. 2027</span></p>
+    <h1 class="hero-h"><span class="ln"><span>Men who</span></span><span class="ln"><span>show up<i>.</i></span></span></h1>
+    <div class="hero-foot">
+      <p class="hero-lede"><strong>Project Grit is a Christian brotherhood for men.</strong> Five areas of life. One standard. A brotherhood of men who hold each other to it, wherever you live.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="#waitlist">Join the Founding 100 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-line" href="#score">Try the scorecard</a>
+      </div>
+    </div>
+  </div>
+  <div class="ruler" aria-live="off">
+    <span><em>Founding 100</em><b id="spots">100</b> of 100 open</span>
+    <span><em>Doors open in</em><b id="countdown">January 1, 2027</b></span>
+    <span><em>First meetup</em><b id="nextShort">Feb 26, 2027</b></span>
+  </div>
+</section>
+
+<!-- GRIT: sticky letter sequence -->
+<section class="manifesto" id="grit">
+  <div class="m-intro rise">
+    <p class="label">What the name means</p>
+    <h2 class="m-quote">Most men are getting by in some areas and <em>quietly losing</em> in others.</h2>
+    <p class="m-sub">Project Grit gives you a clear standard, an honest way to measure yourself, and brothers who notice when you slip.</p>
+  </div>
+  <div class="m-seq">
+    <div class="m-letters" aria-hidden="true"><div class="m-stage"><span data-i="0">G</span><span data-i="1">R</span><span data-i="2">I</span><span data-i="3">T</span></div></div>
+    <ol class="m-words" id="acro">
+      <li data-i="0"><span class="m-l" aria-hidden="true">G</span><p class="label">G is for</p><h3>God</h3><p>Everything else gets built on Him. Stated plainly, never preached at you.</p></li>
+      <li data-i="1"><span class="m-l" aria-hidden="true">R</span><p class="label">R is for</p><h3>Responsibility</h3><p>Your life is yours to carry. Nobody's coming to carry it for you.</p></li>
+      <li data-i="2"><span class="m-l" aria-hidden="true">I</span><p class="label">I is for</p><h3>Integrity</h3><p>Do what you said you'd do, especially when nobody's watching.</p></li>
+      <li data-i="3"><span class="m-l" aria-hidden="true">T</span><p class="label">T is for</p><h3>Transformation</h3><p>Not overnight. Week by week, in front of men who'll call it when they see it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PILLARS: ruled editorial list -->
+<section class="standard" id="standard">
+  <span class="vlabel" aria-hidden="true">The Standard &middot; Five Pillars</span>
+  <div class="std-head rise">
+    <p class="label">The Standard</p>
+    <h2>Five areas.<br>Every man, all five.</h2>
+  </div>
+  <ol class="std-list">
+    <li class="rise"><span class="num">01</span><h3>Body</h3><p>Train it, feed it, rest it. Your body carries everything else.</p></li>
+    <li class="rise"><span class="num">02</span><h3>Faith</h3><p>Know God, not just about Him. Show up for it.</p></li>
+    <li class="rise"><span class="num">03</span><h3>Finances &amp; Career</h3><p>Earn honestly, spend on purpose, build something.</p></li>
+    <li class="rise"><span class="num">04</span><h3>Relationships</h3><p>Lead at home. Be a man people can count on.</p></li>
+    <li class="rise"><span class="num">05</span><h3>Discipline &amp; Character</h3><p>Your word means something. Keep it small and keep it daily.</p></li>
+  </ol>
+</section>
+
+<!-- SCORECARD: five real questions from the member assessment -->
+<section class="inst" id="score">
+  <div class="inst-head rise">
+    <p class="label">The scorecard &middot; a sample</p>
+    <h2>Score yourself.<br>Be honest.</h2>
+    <p class="lede">Answer for the last 7 days, not a normal week. Nobody sees this but you.</p>
+    <p class="note">Five real questions from the member assessment. Example answers are loaded. Tap your own.</p>
+  </div>
+  <div class="inst-body">
+    <form class="quiz" id="quiz" onsubmit="return false">
+      <fieldset class="q" data-q="body" data-name="Body" data-pts="0,2,4,7,10,12,14,15">
+        <legend><span class="q-p">Body</span><span class="q-pts"><b id="p-body">0</b> / 15</span></legend>
+        <p class="q-t">In the last 7 days, how many days did you do 30 or more minutes of physical activity that got you breathing hard or sweating? Workouts, running, hard yard work, a fast walk all count. Your job only counts if it left you sore.</p>
+        <div class="picks" role="radiogroup" aria-label="Body, days"><label class="pick"><input type="radio" name="body" value="0"><span>0</span></label><label class="pick"><input type="radio" name="body" value="1"><span>1</span></label><label class="pick"><input type="radio" name="body" value="2"><span>2</span></label><label class="pick"><input type="radio" name="body" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="body" value="4"><span>4</span></label><label class="pick"><input type="radio" name="body" value="5"><span>5</span></label><label class="pick"><input type="radio" name="body" value="6"><span>6</span></label><label class="pick"><input type="radio" name="body" value="7"><span>7</span></label></div>
+        <p class="q-u">Days</p>
+      </fieldset>
+      <fieldset class="q" data-q="faith" data-name="Faith" data-pts="0,3,5,8,10,12,14,15">
+        <legend><span class="q-p">Faith</span><span class="q-pts"><b id="p-faith">0</b> / 15</span></legend>
+        <p class="q-t">In the last 7 days, how many days did you open the Bible and read it? A verse on your phone counts if you actually read it and thought about it. Scrolling past one does not.</p>
+        <div class="picks" role="radiogroup" aria-label="Faith, days"><label class="pick"><input type="radio" name="faith" value="0"><span>0</span></label><label class="pick"><input type="radio" name="faith" value="1"><span>1</span></label><label class="pick"><input type="radio" name="faith" value="2"><span>2</span></label><label class="pick"><input type="radio" name="faith" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="faith" value="4"><span>4</span></label><label class="pick"><input type="radio" name="faith" value="5"><span>5</span></label><label class="pick"><input type="radio" name="faith" value="6"><span>6</span></label><label class="pick"><input type="radio" name="faith" value="7"><span>7</span></label></div>
+        <p class="q-u">Days</p>
+      </fieldset>
+      <fieldset class="q" data-q="money" data-name="Finances &amp; Career" data-choice="1">
+        <legend><span class="q-p">Finances &amp; Career</span><span class="q-pts"><b id="p-money">0</b> / 15</span></legend>
+        <p class="q-t">In the last 30 days, did you spend more than you brought in? Count all of it. Cards, cash, the thing you told yourself was an investment.</p>
+        <div class="opts" role="radiogroup" aria-label="Finances and Career"><label class="opt"><input type="radio" name="money" value="0"><span><i>A</i>Yes, and it's been that way for a while.</span></label><label class="opt"><input type="radio" name="money" value="5"><span><i>B</i>Yes, these 30 days. Something came up.</span></label><label class="opt"><input type="radio" name="money" value="10" checked><span><i>C</i>About even.</span></label><label class="opt"><input type="radio" name="money" value="15"><span><i>D</i>No. Less went out than came in.</span></label></div>
+      </fieldset>
+      <fieldset class="q" data-q="rel" data-name="Relationships" data-pts="0,4,8,11,15,15,15,15">
+        <legend><span class="q-p">Relationships</span><span class="q-pts"><b id="p-rel">0</b> / 15</span></legend>
+        <p class="q-t">In the last 7 days, how many days did you give your wife, or the woman you're serious about, at least 15 minutes with no phone, no screen, no kids in the room? Sitting in the truck talking counts. Watching a show together does not. No wife, nobody serious? Count the days you gave 15 minutes like that to the person closest to you.</p>
+        <div class="picks" role="radiogroup" aria-label="Relationships, days"><label class="pick"><input type="radio" name="rel" value="0"><span>0</span></label><label class="pick"><input type="radio" name="rel" value="1"><span>1</span></label><label class="pick"><input type="radio" name="rel" value="2"><span>2</span></label><label class="pick"><input type="radio" name="rel" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="rel" value="4"><span>4</span></label><label class="pick"><input type="radio" name="rel" value="5"><span>5</span></label><label class="pick"><input type="radio" name="rel" value="6"><span>6</span></label><label class="pick"><input type="radio" name="rel" value="7"><span>7</span></label></div>
+        <p class="q-u">Days</p>
+      </fieldset>
+      <fieldset class="q" data-q="disc" data-name="Discipline &amp; Character" data-pts="0,4,4,7,10,12,15,15">
+        <legend><span class="q-p">Discipline &amp; Character</span><span class="q-pts"><b id="p-disc">0</b> / 15</span></legend>
+        <p class="q-t">In the last 7 days, how many days did you do the one thing you've told yourself you'll do every day? Whatever it is. The workout, the reading, the early alarm, the prayer. If you don't have one, that's a 0.</p>
+        <div class="picks" role="radiogroup" aria-label="Discipline &amp; Character, days"><label class="pick"><input type="radio" name="disc" value="0"><span>0</span></label><label class="pick"><input type="radio" name="disc" value="1"><span>1</span></label><label class="pick"><input type="radio" name="disc" value="2"><span>2</span></label><label class="pick"><input type="radio" name="disc" value="3" checked><span>3</span></label><label class="pick"><input type="radio" name="disc" value="4"><span>4</span></label><label class="pick"><input type="radio" name="disc" value="5"><span>5</span></label><label class="pick"><input type="radio" name="disc" value="6"><span>6</span></label><label class="pick"><input type="radio" name="disc" value="7"><span>7</span></label></div>
+        <p class="q-u">Days</p>
+      </fieldset>
+      <p class="fine">A sample of the full assessment members take in the app. Nothing you tap here is saved or sent.</p>
+    </form>
+    <div class="readout">
+      <div class="read" id="scoreRead" role="status" aria-live="polite"><span class="big" id="total">0</span><span class="of">/ 100<br>Sample Grit score</span></div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar" data-for="body"><i></i><span>Body</span></div>
+        <div class="bar" data-for="faith"><i></i><span>Faith</span></div>
+        <div class="bar" data-for="money"><i></i><span>Finances</span></div>
+        <div class="bar" data-for="rel"><i></i><span>Relations</span></div>
+        <div class="bar" data-for="disc"><i></i><span>Discipline</span></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <p class="tip" id="tip"></p>
+      <div class="next-step"><p>Members take the full assessment in the app, all five pillars, eight questions each.</p><a class="btn btn-solid" href="#waitlist">Hold my Founding 100 spot <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: timeline -->
+<section class="journey" id="how">
+  <div class="j-head rise">
+    <p class="label">How it works</p>
+    <h2>Four steps.<br>Then the work.</h2>
+  </div>
+  <ol class="tl" id="tl">
+    <li class="rise"><span class="tl-n">I</span><div><h3>Join</h3><p>Pick monthly or annual. The first 100 men lock their rate for life.</p></div></li>
+    <li class="rise"><span class="tl-n">II</span><div><h3>Onboarding call</h3><p>A short phone call with one or both founders to get you set up. Your welcome patch comes with it.</p></div></li>
+    <li class="rise"><span class="tl-n">III</span><div><h3>Score yourself</h3><p>Take the five-pillar assessment. Set up your own tracker for what you're personally working on.</p></div></li>
+    <li class="rise"><span class="tl-n">IV</span><div><h3>Show up</h3><p>Show up for your brothers. In the group, in the app, in the work, and in person the last Friday of every month starting February 26, 2027.</p></div></li>
+  </ol>
+</section>
+
+<!-- THE BROTHERHOOD: split screen -->
+<section class="meet-split" id="brotherhood">
+  <figure class="frame meet-photo">
+    <div class="frame-in" data-parallax><!-- PHOTO SLOT: add <img src="img/brotherhood.jpg" alt="..."> when real photos arrive --><blockquote class="verse"><p>Iron<br>sharpens<br>iron.</p><cite>Proverbs 27:17</cite></blockquote></div>
+    <figcaption>Wherever you live</figcaption>
+  </figure>
+  <div class="meet-copy">
+    <p class="label rise">Members only &middot; online</p>
+    <h2 class="rise">The<br>brotherhood.</h2>
+    <p class="lede rise">Two places your brothers are, wherever you live.</p>
+    <dl class="facts rise">
+      <div><dt>The app</dt><dd>Members only. Your five-pillar scorecard and your own tracker, on your phone.</dd></div>
+      <div><dt>The Facebook group</dt><dd>Private, members only. Our online community for now.</dd></div>
+    </dl>
+    <a class="btn btn-line rise" href="#meetups">And once a month, in person <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- MEETUPS: the date is the picture -->
+<section class="meetups" id="meetups">
+  <div class="mu-date rise" aria-hidden="true">
+    <span class="mu-dow">Friday</span>
+    <span class="mu-day">Feb 26</span>
+    <span class="mu-year">2027</span>
+  </div>
+  <div class="mu-copy">
+    <p class="label rise">In person &middot; free and open to any man</p>
+    <h2 class="rise">The first<br>meetup.</h2>
+    <p class="lede rise">Friday, February 26, 2027. Then the last Friday of every month. Member or not, come see what this is. Bring a friend.</p>
+    <dl class="facts rise">
+      <div><dt>Date</dt><dd class="ok">Friday, February 26, 2027</dd></div>
+      <div><dt>After that</dt><dd class="ok">Last Friday of every month</dd></div>
+      <div><dt>Time</dt><dd class="tba">Time to be announced</dd></div>
+      <div><dt>Place</dt><dd class="tba">Location to be announced</dd></div>
+      <div><dt>Cost</dt><dd class="ok">Free</dd></div>
+      <div><dt>Every quarter</dt><dd class="ok">A guest speaker and a service project</dd></div>
+    </dl>
+    <div class="dates rise" id="dates" aria-label="Upcoming meetup dates"></div>
+    <form class="form ev-form rise" name="events" method="POST" data-netlify="true" netlify-honeypot="company" data-success="Done. We'll email you when the time and place are set.">
+      <input type="hidden" name="form-name" value="events">
+      <input type="hidden" name="first_name" value="">
+      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <p class="ev-line">Get the time and place first.</p>
+      <div class="ev-row"><div class="field"><label for="ev-home-email">Email</label><input id="ev-home-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+      <button class="btn btn-solid" type="submit" data-label="Tell me" data-done="You're set">Tell me</button></div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- PATCH AND COIN: removed for now, bring back later. Styles still in styles.css (.artifacts)
+
+<section class="artifacts" id="earned">
+  <div class="a-head rise">
+    <p class="label">The patch and the coin</p>
+    <h2>Earned,<br>not bought.</h2>
+    <p class="lede">Every new member gets a patch. The coin is different. You earn it by hitting the goal you joined for, and it gets handed to you in person, in front of your brothers.</p>
+  </div>
+  <div class="a-objects">
+    <figure class="obj rise">
+      <div class="plinth"><div class="patch" role="img" aria-label="Welcome patch, final design coming"><span>Design<br>coming</span></div></div>
+      <figcaption><b>No. 01 &middot; The Patch</b>Given at onboarding. Every member gets one.</figcaption>
+    </figure>
+    <figure class="obj rise">
+      <div class="plinth"><div class="coin" role="img" aria-label="Challenge coin, final design coming"><span>Design<br>coming</span></div></div>
+      <figcaption><b>No. 02 &middot; The Coin</b>Earned by hitting the goal you joined for. Handed over in person. Never sold.</figcaption>
+    </figure>
+  </div>
+</section>
+-->
+
+<!-- FOUNDING 100 -->
+<section class="founding" id="join">
+  <div class="f-roster rise">
+    <p class="label">Membership &middot; Founding 100</p>
+    <h2>The first<br>hundred.</h2>
+    <p class="lede">The first 100 men lock their price for life. When the price goes up, yours doesn't.</p>
+    <div class="roster" id="roster" aria-hidden="true"></div>
+    <p class="roster-cap"><b>100</b> of 100 places open. Doors open January 1, 2027.</p>
+  </div>
+  <div class="f-ledger rise">
+    <p class="label">Less than a lunch. Every month.</p>
+    <p class="reserve"><b>Reserving is free.</b> Nobody pays anything until checkout opens January 1, 2027. Hold your spot now, then choose to join at launch.</p>
+    <a class="lg" href="#waitlist" data-plan="monthly">
+      <span class="lg-name">Monthly</span><span class="lg-amt">$9.99<small>/ month</small></span>
+      <span class="lg-note">Billed monthly once checkout opens.</span>
+    </a>
+    <a class="lg best" href="#waitlist" data-plan="annual">
+      <span class="lg-name">Annual <em>Best value</em></span><span class="lg-amt">$69.99<small>/ year</small></span>
+      <span class="lg-note">Billed once a year. That's $5.83 a month, and you save $49.89 over paying monthly.</span>
+    </a>
+    <ul class="incl">
+      <li>The Project Grit app</li><li>Five-pillar scorecard</li><li>Your own custom tracker</li><li>Onboarding call with a founder</li><li>Welcome patch</li><li>Private members Facebook group</li>
+    </ul>
+    <p class="fine">Members 18 and up. Renews automatically, cancel any time. <a href="terms.html#billing">Billing and cancellation terms</a>.</p>
+  </div>
+</section>
+
+<section class="hold" id="waitlist">
+  <div class="hold-head rise">
+    <p class="label">Founding 100 &middot; doors open January 1, 2027</p>
+    <h2>Hold your<br>spot.</h2>
+    <p class="lede">This is a waitlist, not a purchase. Put your name down now and you'll be first in line for a Founding 100 rate, locked for life, when checkout opens January 1, 2027. No payment today.</p>
+  </div>
+  <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You're on the list. We'll email you before doors open January 1.">
+    <input type="hidden" name="form-name" value="waitlist">
+    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <div class="two">
+      <div class="field"><label for="wl-first">First name</label><input id="wl-first" name="first_name" autocomplete="given-name" autocapitalize="words" required></div>
+      <div class="field"><label for="wl-last">Last name</label><input id="wl-last" name="last_name" autocomplete="family-name" autocapitalize="words" required></div>
+    </div>
+    <div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+    <div class="two">
+      <div class="field"><label for="wl-phone">Phone (optional)</label><input id="wl-phone" type="tel" name="phone" autocomplete="tel"></div>
+      <div class="field"><label for="wl-plan">Plan</label>
+        <select id="wl-plan" name="plan"><option value="annual">Annual, $69.99 a year</option><option value="monthly">Monthly, $9.99 a month</option><option value="undecided">Not sure yet</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="meetup_updates" value="yes" checked> Send me meetup updates too</label>
+    <label class="check"><input type="checkbox" name="age_18" value="yes" required> I'm 18 or older</label>
+    <button class="btn btn-solid" type="submit" data-label="Hold my spot" data-done="Spot held">Hold my spot <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+    <p class="fine agree">By joining the waitlist you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+  </form>
+</section>
+
+<!-- FAQ -->
+<section class="qa" id="faq">
+  <div class="qa-head rise">
+    <p class="label">Straight answers</p>
+    <h2>Questions.</h2>
+    <a class="btn btn-line" href="faq.html">All questions <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="faq">
+    <details><summary>Do I have to be a Christian?</summary><p>Project Grit is built on Christian faith and we don't hide that. If you're curious, skeptical, or haven't been to church in years, you're welcome here.</p></details>
+    <details><summary>Is this therapy?</summary><p>No. It never replaces counseling or professional help. Think of it as what happens in the weeks between appointments: a standard, a scorecard, and men who check on you.</p></details>
+    <details><summary>What does it cost?</summary><p>$9.99 a month or $69.99 a year. The first 100 members keep their price for life.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, any time, from your account page or by emailing team@projgrit.com. You keep access until the end of the period you paid for. Details are in our <a href="terms.html#billing">billing and cancellation terms</a>.</p></details>
+    <details><summary>What do I get as a member?</summary><p>The Project Grit app, the five-pillar scorecard, your own custom tracker, an onboarding call with a founder, a welcome patch, and the private members Facebook group.</p></details>
+    <details><summary>Who can join?</summary><p>Men 18 and up, wherever you live.</p></details>
+    <details><summary>Can I come to a meetup if I'm not a member?</summary><p>Yes. Meetups are free and open to any man. The first one is Friday, February 26, 2027, then the last Friday of every month. Time and location will be announced.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+  <p class="label rise">Launching January 1, 2027</p>
+  <h2 class="final-h"><span class="ln"><span>The standard</span></span><span class="ln"><span>doesn't move.</span></span><span class="the-line" aria-hidden="true"></span><span class="ln"><span><em>You do.</em></span></span></h2>
+  <div class="ctas rise">
+    <a class="btn btn-solid" href="#waitlist">Join the Founding 100 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-line" href="#score">Not ready? Try the scorecard.</a>
+  </div>
+</section>
+</main>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Project Grit","url":"https://projgrit.com","email":"team@projgrit.com","logo":"https://projgrit.com/favicon.svg"}</script>
+<footer>
+  <div class="f-grid">
+    <div class="f-help"><b>Need help right now?</b><p>Call or text <a href="tel:988">988</a>. If it's an emergency, call 911. <a href="help.html">More help</a></p></div>
+    <nav class="f-links" aria-label="Footer"><a href="index.html#standard">The Standard</a><a href="events.html">Events</a><a href="founders.html">Founders</a><a href="faq.html">FAQ</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <div class="f-meta"><p><a href="mailto:team@projgrit.com">team@projgrit.com</a></p><p>&copy; 2026 Project Grit LLC</p></div>
+  </div>
+  <div class="bigmark" aria-hidden="true">GRIT</div>
+</footer>
+<aside class="joinbar" id="joinbar" aria-label="Quick join"><a class="btn btn-solid" href="#waitlist">Join the Founding 100</a></aside>
+<script src="site.js" defer></script>
+</body>
+</html>
