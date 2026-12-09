@@ -73,7 +73,7 @@ WAITLIST='''
         <h2>Hold your spot.</h2>
         <p class="lede muted">Checkout opens at launch. Put your name down now and you'll be first in line for a Founding 100 rate, locked for life. No payment today.</p>
       </div>
-      <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You're on the list. We'll email you before doors open January 1.">
+      <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You’re on the list. We’ll email you before doors open January 1.">
         <input type="hidden" name="form-name" value="waitlist">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
         <div class="two">
@@ -138,12 +138,12 @@ ev='''<main id="main">
 </div></section>
 <section class="pg" style="padding-top:0" id="get-details"><div class="wrap waitlist">
   <div class="head rise" style="margin:0"><p class="eyebrow">Be first to know</p><h2>Get the time<br>and place.</h2><p class="lede muted">We'll email you when the time and location are set. That's it.</p></div>
-  <form class="form rise" name="events" method="POST" data-netlify="true" netlify-honeypot="company" data-success="Done. We'll email you when the time and place are set.">
+  <form class="form rise" name="events" method="POST" data-netlify="true" netlify-honeypot="company" data-success="Done. We’ll email you when the time and place are set.">
     <input type="hidden" name="form-name" value="events">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <div class="field"><label for="ev-name">First name</label><input id="ev-name" name="first_name" autocomplete="given-name" autocapitalize="words" required></div>
     <div class="field"><label for="ev-email">Email</label><input id="ev-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
-    <button class="btn btn-solid" type="submit" data-label="Tell me" data-done="You're set">Tell me <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <button class="btn btn-solid" type="submit" data-label="Tell me" data-done="You’re set">Tell me <span class="arrow" aria-hidden="true">&rarr;</span></button>
     <p class="form-msg" role="status" aria-live="polite"></p>
     <p class="fine agree">We only use your email for meetup updates.</p>
   </form>

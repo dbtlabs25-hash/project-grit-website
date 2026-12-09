@@ -111,4 +111,15 @@ const { chromium } = require('playwright');
   await p.goto(base+'founders.html'); const f=await p.textContent('main');
   ok('founders: brotherhood before coaching',f.indexOf('A brotherhood')>-1&&f.indexOf('A brotherhood')<f.indexOf('coaching'));
   await p.close();}
+
+ // Netlify strips data-netlify on deploy: forms must still be wired
+ {const c=await b.newContext({viewport:{width:390,height:844}}); await c.route('**/index.html',async r=>{const res=await r.fetch();let body=await res.text();body=body.replace(/ data-netlify="true"/g,'').replace(/ netlify-honeypot="company"/g,'');r.fulfill({response:res,body});});
+  const p=await c.newPage(); await p.goto(base+'index.html');
+  ok('forms wired after Netlify strips data-netlify',await p.$eval('form[name=waitlist]',f=>f.hasAttribute('novalidate')&&!f.hasAttribute('data-netlify')));
+  await p.click('form[name=waitlist] button[type=submit]'); await p.waitForTimeout(300);
+  ok('inline errors still work after stripping',(await p.$$eval('form[name=waitlist] .err',e=>e.length))>=3);
+  await c.close();}
+
+ {const p=await b.newPage(); await p.goto(base+'index.html'); const html=await (await p.request.get(base+'index.html')).text()+await (await p.request.get(base+'events.html')).text();
+  ok('no straight apostrophes inside form message attributes (Netlify breaks them)',!/data-(success|done|label)="[^"]*'/.test(html)); await p.close();}
  console.log(out.join('\n')); await b.close();})();

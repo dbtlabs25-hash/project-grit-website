@@ -189,7 +189,7 @@
       el.textContent=msg; i.setAttribute('aria-invalid','true'); i.setAttribute('aria-describedby',id);
     }else if(el){el.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby');}
   };
-  [].slice.call(document.querySelectorAll('form[data-netlify]')).forEach(function(f){
+  [].slice.call(document.querySelectorAll('form')).filter(function(f){return f.querySelector('input[name="form-name"]');}).forEach(function(f){
     f.setAttribute('novalidate','');
     var fields=[].slice.call(f.querySelectorAll('input:not([type=hidden]):not([name=company]),select'));
     fields.forEach(function(i){
