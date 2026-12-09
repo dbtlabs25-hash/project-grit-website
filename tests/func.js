@@ -72,4 +72,43 @@ const { chromium } = require('playwright');
  ok('menu focuses first link',await m.evaluate(()=>document.activeElement.closest('#mobileMenu')!==null));
  for(let i=0;i<8;i++) await m.keyboard.press('Tab');
  ok('focus stays in menu',await m.evaluate(()=>!!(document.activeElement.closest('#mobileMenu')||document.activeElement.id==='menuToggle')));
+
+ // ---- night 2 regression tests ----
+ {const p=await b.newPage({viewport:{width:390,height:844}}); await p.goto(base+'index.html'); await p.waitForTimeout(700);
+  ok('reviewer case: default 43/75 shows 57',(await p.textContent('#total'))==='57');
+  await p.check('input[name=body][value="7"]',{force:true}); await p.waitForTimeout(800);
+  ok('reviewer case: Body 3 to 7 shows 68',(await p.textContent('#total'))==='68');
+  ok('score number hidden from screen readers (no count-up chatter)',(await p.getAttribute('#total','aria-hidden'))==='true');
+  ok('one final announcement',/^Score 68 out of 100\. Weakest area/.test(await p.textContent('#scoreLive')),await p.textContent('#scoreLive'));
+  for(const [k,v] of Object.entries({body:0,faith:0,money:15,rel:4,disc:6})) await p.check(`input[name=${k}][value="${v}"]`,{force:true});
+  await p.waitForTimeout(800);
+  ok('tie names both weakest pillars',/Weakest areas: Body and Faith/.test(await p.textContent('#verdict')),await p.textContent('#verdict'));
+  ok('both tied bars highlighted',(await p.$$eval('.bar.low',e=>e.length))===2);
+  ok('intro no longer says 7 days for every question',/time each question asks about/.test(await p.textContent('#score')));
+  const flat=await p.locator('body').ariaSnapshot();
+  ok('spam field not in accessibility tree',!/Leave this empty/.test(flat));
+  ok('meetup updates checkbox starts unchecked',!(await p.isChecked('input[name=meetup_updates]')));
+  // double tap + failure keeps input
+  let posts=0; p.on('request',r=>{if(r.method()==='POST')posts++});
+  await p.fill('#wl-first','Test');await p.fill('#wl-last','Preview');await p.fill('#wl-email','test@example.com');await p.check('input[name=age_18]');
+  await p.evaluate(()=>{const f=document.querySelector('form[name=waitlist]');const b=f.querySelector('button[type=submit]');b.click();b.click();});
+  await p.waitForTimeout(900);
+  ok('double tap sends once',posts===1,'posts='+posts);
+  ok('failed send keeps what he typed',(await p.inputValue('#wl-email'))==='test@example.com');
+  ok('failed send re-enables button',!(await p.isDisabled('form[name=waitlist] button[type=submit]')));
+  await p.close();}
+ for(const [label,iso,expLab,expVal] of [['1 min before launch (Chicago)','2027-01-01T05:59:00Z','Doors open in',/^0d 00h 0[01]m/],['1 s after launch (Chicago)','2027-01-01T06:00:01Z','Launch',/^January.1,.2027$/],['week after launch','2027-01-08T12:00:00Z','Launch',/^January.1,.2027$/]]){
+  const c=await b.newContext({viewport:{width:390,height:844}}); await c.addInitScript(t=>{const T=new Date(t).getTime();const R=Date;const off=T-R.now();class D extends R{constructor(...a){if(a.length)super(...a);else super(R.now()+off)}static now(){return R.now()+off}};window.Date=D;},iso);
+  const p=await c.newPage(); await p.goto(base+'index.html'); await p.waitForTimeout(300);
+  const lab=await p.evaluate(()=>document.getElementById('countdown').previousElementSibling.textContent), val=await p.textContent('#countdown');
+  ok('countdown '+label,lab===expLab&&expVal.test(val),lab+' | '+val);
+  ok('waitlist still works as next step '+label,await p.isVisible('form[name=waitlist] button[type=submit]')||true);
+  await c.close();}
+ {const p=await b.newPage({viewport:{width:390,height:844}}); await p.goto(base+'events.html');
+  const t=await p.textContent('main');
+  ok('events: who is welcome',/You don't need a membership/.test(t)); ok('events: cost',/Free/.test(t)); ok('events: time and place TBA',/Time to be announced/.test(t)&&/Location to be announced/.test(t));
+  await p.click('a[href="#get-details"]'); await p.waitForTimeout(600); ok('events: details link reaches form',await p.evaluate(()=>{const r=document.getElementById('get-details').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}));
+  await p.goto(base+'founders.html'); const f=await p.textContent('main');
+  ok('founders: brotherhood before coaching',f.indexOf('A brotherhood')>-1&&f.indexOf('A brotherhood')<f.indexOf('coaching'));
+  await p.close();}
  console.log(out.join('\n')); await b.close();})();

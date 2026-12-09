@@ -101,13 +101,18 @@
   var cd=$('countdown');
   if(cd){
     var launch=new Date(Date.UTC(2027,0,1,6,0,0)); /* midnight Jan 1, 2027, America/Chicago (CST, UTC-6) */
+    var timer=null;
     var tick=function(){
       var ms=launch-new Date();
-      if(ms<=0){cd.textContent='Doors are open';return;}
+      if(ms<=0){
+        /* after launch: show the date plainly. Whether checkout is open is not something this static page knows,
+           so it claims nothing. The waitlist buttons keep working as the next step until checkout links replace them. */
+        var lab=cd.previousElementSibling; if(lab) lab.textContent='Launch';
+        cd.textContent='January\u00a01,\u00a02027'; if(timer) clearInterval(timer); return;}
       var d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), mi=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3);
       cd.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(mi).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
     };
-    tick(); setInterval(tick,1000);
+    tick(); if(launch-new Date()>0) timer=setInterval(tick,1000);
   }
 
   /* ---- scorecard: five real questions, each worth up to 15, total out of 75 shown out of 100 ---- */
@@ -133,7 +138,8 @@
       if(q.hasAttribute('data-choice')) return v;
       return +q.getAttribute('data-pts').split(',')[v];
     };
-    var update=function(){
+    var announceT=null;
+    var update=function(announce){
       var sum=0, low=null, lowP=99, pts={};
       qs.forEach(function(q){
         var id=q.getAttribute('data-q'), p=pointsFor(q); pts[id]=p; sum+=p;
@@ -147,13 +153,22 @@
         var id=b.getAttribute('data-for'); b.style.setProperty('--v',(pts[id]/15*100).toFixed(1)+'%');
         b.classList.toggle('low',!allEven&&low&&id===low.getAttribute('data-q'));
       });
-      if(allEven&&lowP===15){verdict.textContent='Full marks across the board. Now help another man.';tipEl.textContent='';}
-      else if(allEven){verdict.textContent='Even across the board. Start with one.';tipEl.textContent=tips.body;}
-      else{var lid=low.getAttribute('data-q');
-        verdict.innerHTML='Weakest area: <span class="weak">'+low.getAttribute('data-name')+'</span>';
-        tipEl.textContent=tips[lid];}
+      var lows=qs.filter(function(q){return pts[q.getAttribute('data-q')]===lowP;});
+      var names=lows.map(function(q){return q.getAttribute('data-name').replace('&amp;','&');});
+      var esc=function(t){return t.replace(/&/g,'&amp;');};
+      var vText;
+      if(allEven&&lowP===15){vText='Full marks across the board. Now help another man.';verdict.textContent=vText;tipEl.textContent='';}
+      else if(allEven){vText='Even across the board. Start with one.';verdict.textContent=vText;tipEl.textContent=tips.body;}
+      else{
+        var list=names.length===1?names[0]:names.slice(0,-1).join(', ')+' and '+names[names.length-1];
+        vText=(names.length===1?'Weakest area: ':'Weakest areas: ')+list;
+        verdict.innerHTML=(names.length===1?'Weakest area: ':'Weakest areas: ')+'<span class="weak">'+esc(list)+'</span>';
+        tipEl.textContent=tips[lows[0].getAttribute('data-q')];}
+      [].slice.call(document.querySelectorAll('.bar')).forEach(function(b){b.classList.toggle('low',!allEven&&pts[b.getAttribute('data-for')]===lowP);});
+      var sr=document.querySelector('#scoreRead .sr-only'); if(sr) sr.textContent='Example score: '+score+' out of 100.';
+      if(announce){clearTimeout(announceT);announceT=setTimeout(function(){$('scoreLive').textContent='Score '+score+' out of 100. '+vText+'.';},500);}
     };
-    quiz.addEventListener('change',update); update();
+    quiz.addEventListener('change',function(){update(true);}); update(false);
   }
 
   /* ---- plan picker on the waitlist form follows the button you tapped ---- */

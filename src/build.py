@@ -75,7 +75,7 @@ WAITLIST='''
       </div>
       <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You're on the list. We'll email you before doors open January 1.">
         <input type="hidden" name="form-name" value="waitlist">
-        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
         <div class="two">
           <div class="field"><label for="wl-first">First name</label><input id="wl-first" name="first_name" autocomplete="given-name" autocapitalize="words" required></div>
           <div class="field"><label for="wl-last">Last name</label><input id="wl-last" name="last_name" autocomplete="family-name" autocapitalize="words" required></div>
@@ -116,14 +116,17 @@ ev='''<main id="main">
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">In person &middot; free and open to any man</p>
   <h1>First meetup.<br>Feb 26.</h1>
-  <p class="lede muted">Friday, February 26, 2027. Then the last Friday of every month. Member or not, come see what this is. Bring a friend.</p>
+  <p class="lede muted">Friday, February 26, 2027. Then the last Friday of every month. Free, and you don't need to be a member. Time and place are still to be announced.</p>
 </div></section>
 <section class="pg"><div class="wrap meet">
   <div class="ticket rise">
     <div class="top"><div class="next" id="nextDate"><b>Feb 26</b><span>First meetup<br>Friday, February 26, 2027</span></div></div>
     <dl>
+      <dt>Who</dt><dd>Any man. You don't need a membership. Bring a friend.</dd>
+      <dt>Cost</dt><dd>Free</dd>
       <dt>Time</dt><dd class="tba">Time to be announced</dd>
       <dt>Place</dt><dd class="tba">Location to be announced</dd>
+      <dt>Details</dt><dd><a href="#get-details">Get the time and place by email</a></dd>
       <dt>Also planned</dt><dd>Quarterly guest speakers and service projects, dates to come</dd>
     </dl>
     <div class="free"><span>Admission</span><span>Free</span></div>
@@ -133,11 +136,11 @@ ev='''<main id="main">
     <ul class="date-list" id="dateList" aria-label="Upcoming meetup dates"></ul>
   </div>
 </div></section>
-<section class="pg" style="padding-top:0"><div class="wrap waitlist">
+<section class="pg" style="padding-top:0" id="get-details"><div class="wrap waitlist">
   <div class="head rise" style="margin:0"><p class="eyebrow">Be first to know</p><h2>Get the time<br>and place.</h2><p class="lede muted">We'll email you when the time and location are set. That's it.</p></div>
   <form class="form rise" name="events" method="POST" data-netlify="true" netlify-honeypot="company" data-success="Done. We'll email you when the time and place are set.">
     <input type="hidden" name="form-name" value="events">
-    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <div class="field"><label for="ev-name">First name</label><input id="ev-name" name="first_name" autocomplete="given-name" autocapitalize="words" required></div>
     <div class="field"><label for="ev-email">Email</label><input id="ev-email" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
     <button class="btn btn-solid" type="submit" data-label="Tell me" data-done="You're set">Tell me <span class="arrow" aria-hidden="true">&rarr;</span></button>
@@ -155,21 +158,31 @@ fo='''<main id="main">
   <p class="lede muted">Project Grit was started by two friends who wanted a place for men to get better together.</p>
 </div></section>
 
-<section><div class="wrap">
+<section class="pg"><div class="wrap">
   <div class="founders">
-    <!-- PHOTOS and BIOS: add <img> inside .photo and a <p> bio inside .body when ready -->
-    <article class="founder rise"><div class="photo mono" aria-hidden="true"><span>T</span></div><div class="body"><span class="eyebrow">Co-Founder</span><h2>Travis</h2><p class="muted">Coaches weight loss, sold separately from membership.</p></div></article>
-    <article class="founder rise"><div class="photo mono" aria-hidden="true"><span>B</span></div><div class="body"><span class="eyebrow">Co-Founder</span><h2>Branden</h2><p class="muted">Coaches running, sold separately from membership.</p></div></article>
+    <!-- PHOTOS and BIOS: add <img> inside .photo and a <p> bio inside .body when the founders write them -->
+    <article class="founder rise"><div class="photo mono" aria-hidden="true"><span>T</span></div><div class="body"><span class="eyebrow">Co-Founder</span><h2>Travis</h2></div></article>
+    <article class="founder rise"><div class="photo mono" aria-hidden="true"><span>B</span></div><div class="body"><span class="eyebrow">Co-Founder</span><h2>Branden</h2></div></article>
   </div>
 </div></section>
 
-<!-- WHY WE STARTED THIS and MISSION: hidden until the founders write them -->
+<section class="pg" style="padding-top:0"><div class="wrap">
+  <div class="v-list-wrap rise">
+    <p class="eyebrow">What they're building</p>
+    <h2>A brotherhood,<br>not a program.</h2>
+    <ol class="v-list">
+      <li><span class="v-when">The standard</span><div><h3>Five areas of life</h3><p>Body, Faith, Finances and Career, Relationships, Discipline and Character. Every man, all five.</p></div></li>
+      <li><span class="v-when">The brothers</span><div><h3>Men who notice</h3><p>A private members Facebook group, and a free meetup the last Friday of every month starting February 26, 2027.</p></div></li>
+      <li><span class="v-when">The faith</span><div><h3>Christian, stated plainly</h3><p>Built on Christian faith and nondenominational. Not therapy, and never a replacement for it.</p></div></li>
+    </ol>
+    <p style="margin-top:28px"><a class="btn btn-line" href="index.html#standard">See the standard <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="head rise"><p class="eyebrow">Coaching · sold separately</p><h2>Want more help?</h2><p class="lede muted">Coaching isn't part of membership. It's offered by each founder on his own.</p></div>
-  <div class="cards3 rise">
-    <div class="card"><span class="eyebrow">With Travis</span><h3>Weight loss coaching</h3><p class="muted">One-on-one help with training, food, and habits.</p><a class="btn btn-ghost" href="mailto:team@projgrit.com?subject=Weight%20loss%20coaching">Ask about it</a></div>
-    <div class="card"><span class="eyebrow">With Branden</span><h3>Running coaching</h3><p class="muted">A custom race plan, plus monthly one-on-ones if you want them.</p><a class="btn btn-ghost" href="mailto:team@projgrit.com?subject=Running%20coaching">Ask about it</a></div>
+<section class="pg" style="padding-top:0"><div class="wrap">
+  <div class="aside-note rise">
+    <p class="eyebrow">Separate from membership</p>
+    <p>Each founder also offers one-on-one coaching, sold on its own and not part of membership: weight loss coaching with Travis, and running coaching with Branden. Email <a href="mailto:team@projgrit.com?subject=Coaching">team@projgrit.com</a> to ask.</p>
   </div>
 </div></section>
 </main>'''
