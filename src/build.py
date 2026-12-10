@@ -114,7 +114,7 @@ page('index.html','Project Grit | Christian Men\'s Brotherhood','A Christian bro
 # ---- events ----
 ev='''<main id="main">
 <section class="page-head"><div class="wrap">
-  <p class="eyebrow">In person &middot; free and open to any man</p>
+  <p class="eyebrow">In person &middot; free and open to anyone</p>
   <h1>First meetup.<br>Feb 26.</h1>
   <p class="lede muted">Friday, February 26, 2027. Then the last Friday of every month. Free, and you don't need to be a member. Time and place are still to be announced.</p>
 </div></section>
@@ -122,7 +122,7 @@ ev='''<main id="main">
   <div class="ticket rise">
     <div class="top"><div class="next" id="nextDate"><b>Feb 26</b><span>First meetup<br>Friday, February 26, 2027</span></div></div>
     <dl>
-      <dt>Who</dt><dd>Any man. You don't need a membership. Bring a friend.</dd>
+      <dt>Who</dt><dd>Anyone. It&rsquo;s built for men, and no one is turned away. You don't need a membership. Bring a friend.</dd>
       <dt>Cost</dt><dd>Free</dd>
       <dt>Time</dt><dd class="tba">Time to be announced</dd>
       <dt>Place</dt><dd class="tba">Location to be announced</dd>
@@ -149,7 +149,7 @@ ev='''<main id="main">
   </form>
 </div></section>
 </main>'''
-page('events.html','Meetups | Project Grit','The first Project Grit meetup is Friday, February 26, 2027, then the last Friday of every month. Free and open to any man.','events',ev)
+page('events.html','Meetups | Project Grit','The first Project Grit meetup is Friday, February 26, 2027, then the last Friday of every month. Free and open to anyone.','events',ev)
 
 fo='''<main id="main">
 <section class="page-head"><div class="wrap">
@@ -195,7 +195,7 @@ ap='''<main id="main">
   <p class="lede muted">Built for an ordinary Tuesday, and an honest record of it two years later. We\'re not therapy, and we never replace it. We\'re the twenty eight days between appointments.</p>
 </div></section>
 <section class="pg"><div class="wrap">
-  <ol class="std-list app-list"><li class="rise"><span class="num">01</span><h2>The Word, every day</h2><p>One verse a day, the same for every man (World English Bible). A short reflection and one thing to do today. Tap Read today and the whole chapter opens. Keep a streak. Keep the verses that hit.</p></li><li class="rise"><span class="num">02</span><h2>The assessment</h2><p>Five areas, eight questions each, about two minutes per area. It scores what you actually did, not how you feel. You get a number, where it fell short, and what to work on. Your points save to your history. Your answers never do.</p></li><li class="rise"><span class="num">03</span><h2>Goals that keep a record</h2><p>Up to three at a time. Pick from 41 presets or build your own. One tap a day when it\'s done. Nothing resets on Monday. Pause a goal and the paused weeks don\'t count against you.</p></li><li class="rise"><span class="num">04</span><h2>Weekly check-in</h2><p>Five sliders, one per area. Thirty seconds. No journal.</p></li><li class="rise"><span class="num">05</span><h2>Progress</h2><p>One number out of 100, every area over time, goals kept by week, and any two months side by side. From the last 7 days to all time.</p></li><li class="rise"><span class="num">06</span><h2>The brotherhood</h2><p>A free meetup the last Friday of every month, open to any man, member or not. First one Friday, February 26, 2027. Add it to your calendar from the app. Plus the private members Facebook group.</p></li><li class="rise"><span class="num">07</span><h2>Reminders you choose <em class="soon">Coming soon</em></h2><p>Morning verse, an evening goal check, a weekly check-in nudge, and meetup reminders. Quiet hours. Off unless you turn them on.</p></li><li class="rise"><span class="num">08</span><h2>Help, one tap away</h2><p>988, Crisis Text Line, SAMHSA, and the Veterans Crisis Line from every screen. No login. We never track who opens it.</p></li><li class="rise"><span class="num">09</span><h2>Private by design</h2><p>Your private data is numbers, dates, and fixed labels. There\'s nowhere to type anything about yourself, on purpose. No other member can see your records. The founders can reach the database as administrators and don\'t browse member records. We never sell data.</p></li><li class="rise"><span class="num">10</span><h2>Built for your phone</h2><p>Add it to your home screen and it opens to your day. Sign in once with an email link or code. No password.</p></li></ol>
+  <ol class="std-list app-list"><li class="rise"><span class="num">01</span><h2>The Word, every day</h2><p>One verse a day, the same for every man (World English Bible). A short reflection and one thing to do today. Tap Read today and the whole chapter opens. Keep a streak. Keep the verses that hit.</p></li><li class="rise"><span class="num">02</span><h2>The assessment</h2><p>Five areas, eight questions each, about two minutes per area. It scores what you actually did, not how you feel. You get a number, where it fell short, and what to work on. Your points save to your history. Your answers never do.</p></li><li class="rise"><span class="num">03</span><h2>Goals that keep a record</h2><p>Up to three at a time. Pick from 41 presets or build your own. One tap a day when it\'s done. Nothing resets on Monday. Pause a goal and the paused weeks don\'t count against you.</p></li><li class="rise"><span class="num">04</span><h2>Weekly check-in</h2><p>Five sliders, one per area. Thirty seconds. No journal.</p></li><li class="rise"><span class="num">05</span><h2>Progress</h2><p>One number out of 100, every area over time, goals kept by week, and any two months side by side. From the last 7 days to all time.</p></li><li class="rise"><span class="num">06</span><h2>The brotherhood</h2><p>A free meetup the last Friday of every month, open to anyone, member or not. First one Friday, February 26, 2027. Add it to your calendar from the app. Plus the private members Facebook group.</p></li><li class="rise"><span class="num">07</span><h2>Reminders you choose <em class="soon">Coming soon</em></h2><p>Morning verse, an evening goal check, a weekly check-in nudge, and meetup reminders. Quiet hours. Off unless you turn them on.</p></li><li class="rise"><span class="num">08</span><h2>Help, one tap away</h2><p>988, Crisis Text Line, SAMHSA, and the Veterans Crisis Line from every screen. No login. We never track who opens it.</p></li><li class="rise"><span class="num">09</span><h2>Private by design</h2><p>Your private data is numbers, dates, and fixed labels. There\'s nowhere to type anything about yourself, on purpose. No other member can see your records. The founders can reach the database as administrators and don\'t browse member records. We never sell data.</p></li><li class="rise"><span class="num">10</span><h2>Built for your phone</h2><p>Add it to your home screen and it opens to your day. Sign in once with an email link or code. No password.</p></li></ol>
 </div></section>
 </main>'''
 page('app.html','The App | Project Grit','What\'s inside the Project Grit app: a daily verse, the five-area assessment, goals that keep a record, a weekly check-in, and your progress over time.','app',ap)
@@ -205,14 +205,14 @@ faqs=[
 ('What does it cost?','$9.99 a month or $69.99 a year. The first 100 members keep their price for life.'),
 ('What is the Founding 100?','The first 100 men to join lock in their price for as long as they stay a member. When the price goes up later, theirs doesn\'t.'),
 ('What do I get as a member?','The app (daily verse, five-area assessment, goals that keep a record, weekly check-in, and your progress over time), an onboarding call with a founder, a welcome patch, and the private members Facebook group.'),
-('Who can join?','Men 18 and up, wherever you live.'),
+('Who can join?','Anyone 18 and up, wherever you live. Project Grit is built for men, and we don\'t turn anyone away.'),
 ('Where does the community happen?','Online, in the app and a private members Facebook group. Plus an in-person meetup the last Friday of every month, starting February 26, 2027.'),
 ('How does the scorecard work?','When you join, you score yourself on all five pillars based on what you actually did in the last 7 to 30 days. It\'s built to be honest, not flattering. You retake it over time and watch where you move.'),
 ('How do goals work?','Pick up to three at a time, from 41 presets or built your own way. One tap a day when it\'s done. Nothing resets on Monday, and every day you did it stays on your record.'),
 ('Is the app therapy?','No. We\'re not therapy, and we never replace it. We\'re the twenty eight days between appointments.'),
 ('Who sees my data?','Your scores and trackers are private. The scorecard on this website does not save or send anything.'),
 ('When is the first meetup?','Friday, February 26, 2027. After that, the last Friday of every month. Time and location will be announced.'),
-('Do I have to be a member to come to a meetup?','No. Meetups are free and open to any man.'),
+('Do I have to be a member to come to a meetup?','No. Meetups are free and open to anyone. They\'re built for men, and no one is turned away.'),
 ('Can I cancel?','Yes, any time, from your account page or by emailing team@projgrit.com. You keep access until the end of the period you paid for. Full details are in our <a href="terms.html#billing">billing and cancellation terms</a>.'),
 ('Is joining the waitlist the same as paying?','No. The waitlist is free. You hear first when checkout opens January 1, 2027, and nobody is charged until they choose to join. The founding rate goes to the first 100 men who join.'),
 ('Is there a church affiliation?','No. Project Grit is Christian and nondenominational.'),
@@ -260,7 +260,7 @@ pv+=sec('share','Who we share it with',P('Only the companies we need to run the 
 pv+=sec('private','Your scores stay yours',P('Your assessment scores and trackers are private to you. Nobody at Project Grit browses individual member data.','The sample scorecard on this website runs in your browser. Nothing you tap there is saved or sent anywhere.'))
 pv+=sec('cookies','Cookies',P('This website does not use cookies, analytics, or tracking tools, and it does not load anything from other companies\' servers. If that changes, we\'ll update this policy first. Stripe may use its own cookies on its checkout pages to process payments and prevent fraud.'))
 pv+=sec('facebook','The Facebook group',P('Our members community runs on Facebook. What you post there is handled by Meta, and Meta\'s privacy policy covers it.'))
-pv+=sec('age','18 and older',P('Project Grit is for men 18 and older. We don\'t knowingly collect information from anyone under 18. If we learn we have, we delete it.'))
+pv+=sec('age','18 and older',P('Project Grit is for people 18 and older. We don\'t knowingly collect information from anyone under 18. If we learn we have, we delete it.'))
 pv+=sec('rights','Your choices',P('Email '+MAIL+' any time to see the information we have about you, fix it, delete it, or stop marketing emails. Every marketing email also has a way to unsubscribe.'))
 pv+=sec('keep','How long we keep it',P('We keep your information while your membership is active or while you\'re on our lists. When you ask us to delete it, we do that within a reasonable time. The one exception is billing records the law requires us to keep.'))
 pv+=sec('security','Security',P('We use reputable providers, keep access to member data limited, and never store card numbers. No system is perfectly secure, so we can\'t promise nothing will ever go wrong. If something does go wrong with your information, we\'ll tell you.'))
@@ -283,7 +283,7 @@ tm+=sec('billing','Billing and cancellation',
  '<h3>A charge looks wrong?</h3>'+P('Email '+MAIL+' first. If we made a mistake, we\'ll make it right.'))
 tm+=sec('conduct','The standard for conduct',P('Treat your brothers with respect. That means no harassment, threats, hate, sexual content, selling, or sharing another member\'s private information.','We can remove anyone who breaks this standard. There is no refund when a membership is ended for conduct.','What is shared in the members Facebook group stays in the group. Facebook\'s own rules apply there too.'))
 tm+=sec('not-therapy','Not therapy or medical advice',P('Project Grit is a brotherhood. It is not therapy, counseling, or medical care, and it never replaces them.','Health and fitness content is general information. Check with your doctor before you start a new exercise or diet plan.','If you need help right now, call or text <a href="tel:988">988</a>. If it\'s an emergency, call 911.'))
-tm+=sec('meetups','Meetups and events',P('Meetups are free and open to any man. Coming is your choice, and you attend at your own risk.'))
+tm+=sec('meetups','Meetups and events',P('Meetups are free and open to anyone. Coming is your choice, and you attend at your own risk.'))
 tm+=sec('tools','Scores and trackers',P('The scorecard and trackers are tools you fill out about yourself. They are not professional assessments or diagnoses.'))
 tm+=sec('content','Ownership',P('Project Grit owns the Project Grit name, our content, and the app. You own what you post. By posting inside the community, you let us display it there.','Coaching with Travis or Branden is sold separately. It is not part of membership and has its own terms.'))
 tm+=sec('liability','Limits of liability',P('We work hard to keep Project Grit running well, but the website, app, and community are provided "as is," without promises that they will always be available or error free.','To the fullest extent the law allows, Project Grit LLC and its owners are not responsible for indirect or consequential losses, and our total responsibility to you for any claim is limited to what you paid us in the 12 months before the claim.'))
