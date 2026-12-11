@@ -30,7 +30,7 @@ FOOT='''<footer>
 </footer>
 '''
 
-CTA_BAND='<section class="cta-band"><div class="wrap"><div><p class="eyebrow">Founding 100 &middot; doors open January 1, 2027</p><h2>Get first access.</h2><p class="muted">The waitlist is free. No payment today. The first 100 men who join when checkout opens keep their rate for life.</p></div><a class="btn btn-solid" href="index.html#waitlist">Join the waitlist <span class="arrow" aria-hidden="true">&rarr;</span></a></div></section>'
+CTA_BAND='<section class="cta-band"><div class="wrap"><div><p class="eyebrow">Founding 100 &middot; doors open January 1, 2027</p><h2>Get first access.</h2><p class="muted">The waitlist is free. No payment today. The first 100 men who join when checkout opens keep their rate as long as they stay members.</p></div><a class="btn btn-solid" href="index.html#waitlist">Join the waitlist <span class="arrow" aria-hidden="true">&rarr;</span></a></div></section>'
 def page(fname,title,desc,active,body,joinbar=False):
     if fname in ('events.html','founders.html','faq.html','app.html'): body=body.replace('</main>',CTA_BAND+'\n</main>')
     head='''<!doctype html>
@@ -71,7 +71,7 @@ WAITLIST='''
       <div class="head rise" style="margin:0">
         <p class="eyebrow">Founding 100 · doors open January 1, 2027</p>
         <h2>Hold your spot.</h2>
-        <p class="lede muted">Checkout opens at launch. Put your name down now and you'll be first in line for a Founding 100 rate, locked for life. No payment today.</p>
+        <p class="lede muted">Checkout opens at launch. Put your name down now and you'll be first in line for a Founding 100 rate, locked as long as you stay a member. No payment today.</p>
       </div>
       <form class="form rise" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-success="You’re on the list. We’ll email you before doors open January 1.">
         <input type="hidden" name="form-name" value="waitlist">
@@ -202,7 +202,7 @@ page('app.html','The App | Project Grit','What\'s inside the Project Grit app: a
 faqs=[
 ('Do I have to be a Christian?','Project Grit is built on Christian faith and we don\'t hide that. If you\'re curious, skeptical, or haven\'t been to church in years, you\'re welcome here.'),
 ('Is this therapy?','No. It never replaces counseling or professional help. Think of it as what happens in the weeks between appointments: a standard, a scorecard, and men who check on you. If you need help right now, call or text 988.'),
-('What does it cost?','$9.99 a month or $69.99 a year. The first 100 members keep their price for life.'),
+('What does it cost?','$9.99 a month or $69.99 a year. The first 100 members keep their price as long as they stay members.'),
 ('What is the Founding 100?','The first 100 men to join lock in their price for as long as they stay a member. When the price goes up later, theirs doesn\'t.'),
 ('What do I get as a member?','The app (daily verse, five-area assessment, goals that keep a record, weekly check-in, and your progress over time), an onboarding call with a founder, a welcome patch, and the private members Facebook group.'),
 ('Who can join?','Anyone 18 and up, wherever you live. Project Grit is built for men, and we don\'t turn anyone away.'),
