@@ -1,5 +1,9 @@
 (function(){
   var root=document.documentElement; root.classList.add('js');
+  /* Lock the screen-height unit once. Phone browsers grow and shrink the screen as their toolbar hides and shows;
+     sizes tied to it made the whole page change length mid-scroll, which threw you up or down the page. */
+  var vhW=innerWidth; root.style.setProperty('--vh',(innerHeight/100)+'px');
+  addEventListener('resize',function(){ if(innerWidth!==vhW){ vhW=innerWidth; root.style.setProperty('--vh',(innerHeight/100)+'px'); } });
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id){return document.getElementById(id)}
 
