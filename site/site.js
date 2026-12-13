@@ -203,9 +203,16 @@
       var bad=fields.filter(function(i){var ok=i.checkValidity(); setErr(i,ok?'':errText(i)); return !ok;});
       if(bad.length){ msg.textContent=''; bad[0].focus(); return; }
       btn.disabled=true; btn.textContent='Sending...';
-      var body=new URLSearchParams(new FormData(f)).toString();
+      var fd=new FormData(f), body=new URLSearchParams(fd).toString();
       fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
         .then(function(r){if(!r.ok) throw new Error(r.status);
+          // Waitlist: after it saves, ask the app server to send the welcome
+          // email and the founders' alert. Best effort: the signup is already safe.
+          if(f.getAttribute('name')==='waitlist'){
+            var api=/projgrit-preview\.netlify\.app$/.test(location.hostname)?'https://deploy-preview-3--brotherhood-app.netlify.app':'https://app.projgrit.com';
+            var o={}; fd.forEach(function(v,k){if(k!=='form-name') o[k]=v;});
+            try{fetch(api+'/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){});}catch(_){}
+          }
           f.reset(); f.classList.add('sent');
           msg.textContent=f.getAttribute('data-success')||'Got it. We will be in touch.';
           msg.setAttribute('tabindex','-1'); msg.focus({preventScroll:true});
