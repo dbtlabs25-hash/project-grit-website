@@ -290,7 +290,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 .form .btn{justify-self:start;margin-top:6px}
 .form-msg{margin:0;color:var(--brass-hi);font-size:16px;min-height:1.2em}
 .form.sent .field,.form.sent .two,.form.sent .check{opacity:.4}
-.hp{position:absolute;left:-9999px}
+/* Spam trap: invisible and in place. Far off-screen made iPhone jump if its keyboard arrows stepped into it. */
+.hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- FAQ ---------- */
 .qa{padding:clamp(90px,13vh,150px) var(--pad);max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--pad)}
@@ -389,7 +390,16 @@ main section:not([class]),main>section.pg{padding:clamp(70px,11vh,120px) 0}
   .nav ul{gap:20px}
 }
 @media (max-width:960px){
-  .nav nav,.nav .btn-solid{display:none}
+  .nav nav{display:none}
+  /* Phones and tablets: Join lives in the top bar, always one tap away.
+     A button pinned to the bottom edge loses its first tap on iPhone
+     (Safari uses it to bring its toolbar back), so no bottom bar here. */
+  .nav .btn-solid{--h:40px;padding:0 16px;font-size:13px;margin-left:auto;margin-right:10px}
+  .joinbar{display:none!important}
+  /* Lighter on phones: no full-screen grain blend and no blur behind the
+     top bar. Both made scrolling stutter on iPhone, worst with the keyboard open. */
+  body::after{display:none}
+  .nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,13,14,.97)}
   .menu-btn{display:inline-flex}
   .hero-foot{grid-template-columns:1fr}
   .m-seq{grid-template-columns:1fr}
@@ -409,7 +419,6 @@ main section:not([class]),main>section.pg{padding:clamp(70px,11vh,120px) 0}
   .std-list p{grid-column:2}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-help{grid-column:1/-1}
-  .joinbar{display:block}
   footer{padding-bottom:84px}
 }
 @media (max-width:600px){

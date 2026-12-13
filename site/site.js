@@ -227,7 +227,8 @@
 
   /* ---- sticky join bar: shows after the hero, hides near the sign-up form, the footer, and while typing ---- */
   var bar=$('joinbar'), hero=$('top');
-  if(bar&&hero){
+  // The bar only shows on wide screens (CSS hides it on phones); skip the scroll work where it can't show.
+  if(bar&&hero&&getComputedStyle(bar).display!=='none'){
     var avoid=[].slice.call(document.querySelectorAll('#waitlist,#join,footer,.next-step,.cta-band,.final'));
     var typing=false;
     var barCheck=function(){
