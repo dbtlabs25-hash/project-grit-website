@@ -640,3 +640,11 @@ main section:not([class]),main>section.pg{padding:clamp(70px,11vh,120px) 0}
 
 /* small phones: long buttons wrap instead of spilling off screen */
 @media (max-width:380px){.btn{max-width:100%;white-space:normal;text-align:center}}
+
+/* Phones and touch screens: no smooth scrolling (on iPhone it fights your finger and the keyboard,
+   and makes the page jump), and the sign-up block never moves or fades. */
+@media (hover:none),(max-width:960px){
+  html{scroll-behavior:auto;scroll-padding-top:0}
+  section[id]{scroll-margin-top:72px}
+  .js .hold .rise{opacity:1;transform:none;transition:none}
+}

@@ -57,19 +57,19 @@
         words.forEach(function(li,i){li.classList.toggle('on',i===best)});
         letters.forEach(function(sp,i){sp.classList.toggle('on',i===best)});}
     };
-    addEventListener('scroll',seq,{passive:true}); addEventListener('resize',seq); seq();
+    var seqQ=0; addEventListener('scroll',function(){if(!seqQ){seqQ=1;requestAnimationFrame(function(){seqQ=0;seq();});}},{passive:true}); addEventListener('resize',seq); seq();
   }
 
   /* ---- timeline line fills as you read it ---- */
   var tl=$('tl');
   if(tl){
     var tlFill=function(){var r=tl.getBoundingClientRect(), p=(innerHeight*0.6-r.top)/r.height; tl.style.setProperty('--fill',Math.max(0,Math.min(1,p)).toFixed(3));};
-    addEventListener('scroll',tlFill,{passive:true}); tlFill();
+    var tlQ=0; addEventListener('scroll',function(){if(!tlQ){tlQ=1;requestAnimationFrame(function(){tlQ=0;tlFill();});}},{passive:true}); tlFill();
   }
 
   /* ---- gentle parallax on photo frames ---- */
   var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
-  if(px.length&&!reduce){
+  if(px.length&&!reduce&&!matchMedia('(hover:none),(max-width:960px)').matches){
     var pxRun=function(){px.forEach(function(el){var r=el.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
       var c=(r.top+r.height/2-innerHeight/2)/innerHeight; el.style.transform='translate3d(0,'+(c*-6).toFixed(2)+'%,0)';});};
     addEventListener('scroll',pxRun,{passive:true}); pxRun();
@@ -245,7 +245,7 @@
   var cv=$('embers'); if(!cv||reduce) return;
   var host=cv.parentNode, ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(devicePixelRatio||1,2), parts=[], live=true;
   function size(){W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-  size(); addEventListener('resize',size);
+  size(); var lastW=W; addEventListener('resize',function(){ if(host.clientWidth!==lastW){lastW=host.clientWidth; size();} });
   function spawn(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*1.3+.4,vy:-(Math.random()*.35+.15),vx:(Math.random()-.5)*.2,life:Math.random()*.5+.3,ph:Math.random()*6.28}}
   var N=Math.round(Math.min(26,Math.max(12,W/50))); for(var k=0;k<N;k++) parts.push(spawn(true));
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){live=es[0].isIntersecting; if(live) requestAnimationFrame(draw);}).observe(host);}
