@@ -657,3 +657,8 @@ main section:not([class]),main>section.pg{padding:clamp(70px,calc(11*var(--vh)),
 }
 .incl-h{margin:28px 0 0;padding-top:24px;border-top:1px solid var(--rule-2);color:var(--fog)}
 .incl-h+.incl{border-top:0;padding-top:14px}
+/* founder photos: fill the frame, brass corners stay on top */
+.founder .photo.has-img{overflow:hidden;background:#0f1214}
+.founder .photo.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.founder .photo.has-img::before,.founder .photo.has-img::after{z-index:1}
+@media (max-width:600px){.founder .photo.has-img{aspect-ratio:4/5}}
