@@ -88,6 +88,10 @@ section{position:relative}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--stone)}
 .nav ul a:hover::after,.nav ul a[aria-current]::after{transform:none}
 .nav .btn{--h:44px;padding:0 20px;font-size:14px}
+/* Member sign-in: a quiet text link, set apart from the gold Join button (visitors join, members sign in) */
+.nav-signin{font:600 14px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--fog);padding:14px 0 14px 22px;border-left:1px solid var(--rule-2);white-space:nowrap}
+.nav-signin:hover{color:var(--stone)}
+.mobile-menu .btn+.btn{margin-top:10px}
 .menu-btn{display:none;margin-left:auto;width:48px;height:48px;background:none;border:1px solid var(--rule-2);color:var(--stone);cursor:pointer;align-items:center;justify-content:center}
 .menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none}
 .mobile-menu{position:fixed;inset:72px 0 0;z-index:79;background:var(--night);padding:28px var(--pad) 40px;display:flex;flex-direction:column;overflow:auto}
@@ -393,7 +397,7 @@ main section:not([class]),main>section.pg{padding:clamp(70px,calc(11*var(--vh)),
   .nav ul{gap:20px}
 }
 @media (max-width:960px){
-  .nav nav{display:none}
+  .nav nav,.nav-signin{display:none}
   /* Phones and tablets: Join lives in the top bar, always one tap away.
      A button pinned to the bottom edge loses its first tap on iPhone
      (Safari uses it to bring its toolbar back), so no bottom bar here. */
@@ -651,3 +655,5 @@ main section:not([class]),main>section.pg{padding:clamp(70px,calc(11*var(--vh)),
   section[id]{scroll-margin-top:72px}
   .js .hold .rise{opacity:1;transform:none;transition:none}
 }
+.incl-h{margin:28px 0 0;padding-top:24px;border-top:1px solid var(--rule-2);color:var(--fog)}
+.incl-h+.incl{border-top:0;padding-top:14px}

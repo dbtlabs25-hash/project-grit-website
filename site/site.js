@@ -212,10 +212,11 @@
         .then(function(r){if(!r.ok) throw new Error(r.status);
           // Waitlist: after it saves, ask the app server to send the welcome
           // email and the founders' alert. Best effort: the signup is already safe.
-          if(f.getAttribute('name')==='waitlist'){
-            var api=/projgrit-preview\.netlify\.app$/.test(location.hostname)?'https://deploy-preview-3--brotherhood-app.netlify.app':'https://app.projgrit.com';
+          // Only the real site sends emails. Previews and local copies never do,
+          // so test signups can't reach a real inbox.
+          if(f.getAttribute('name')==='waitlist'&&/^(www\.)?projgrit\.com$/.test(location.hostname)){
             var o={}; fd.forEach(function(v,k){if(k!=='form-name') o[k]=v;});
-            try{fetch(api+'/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){});}catch(_){}
+            try{fetch('https://app.projgrit.com/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){});}catch(_){}
           }
           f.reset(); f.classList.add('sent');
           msg.textContent=f.getAttribute('data-success')||'Got it. We will be in touch.';
