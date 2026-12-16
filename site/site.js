@@ -1,3 +1,61 @@
+/* ---- simple visit counter (our own, no cookies, no third party) ----
+   Counts page views, clicks on links and buttons, and form sign-ups into our
+   own database so the founders can see visits and what people tap. Stores a
+   random id for this browser, the page, the button text and where the visit
+   came from (instagram, google, direct...). No IP address, name or email.
+   Only runs on projgrit.com, and skips bots and automated browsers.
+   Never counts the help page or taps on crisis lines: nobody tracks who looks for help. */
+var gritTrack=(function(){
+  var noop=function(){};
+  try{
+    if(!/^(www\.)?projgrit\.com$/.test(location.hostname)) return noop;
+    var ua=navigator.userAgent||'';
+    if(navigator.webdriver||/bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|whatsapp/i.test(ua)) return noop;
+    var U='https://pouqsvxszvwthndyptwd.supabase.co/rest/v1/rpc/track_site_event', K='sb_publishable_LTK597sbpnG-Rxg4_ft3pA_RcqblNis';
+    var rid=function(){var a=new Uint8Array(12);crypto.getRandomValues(a);return [].map.call(a,function(b){return ('0'+b.toString(36)).slice(-2);}).join('').replace(/[^a-z0-9]/g,'0');};
+    var keep=function(store,k){try{var v=store.getItem(k);if(!v||!/^[a-z0-9]{12,40}$/.test(v)){v=rid();store.setItem(k,v);}return v;}catch(_){return rid();}};
+    var visitor=keep(localStorage,'grit_v'), session=keep(sessionStorage,'grit_s');
+    var source=(function(){
+      try{
+        var q=new URLSearchParams(location.search), utm=q.get('utm_source')||q.get('ref');
+        var saved=sessionStorage.getItem('grit_src'); if(saved&&!utm) return saved;
+        var r='', h=''; if(document.referrer){h=new URL(document.referrer).hostname.replace(/^www\./,'');}
+        if(utm) r=utm;
+        else if(!h||/projgrit\.com$/.test(h)) r='direct';
+        else if(/instagram/.test(h)) r='instagram';
+        else if(/facebook|fb\.com|fb\.me/.test(h)) r='facebook';
+        else if(/tiktok/.test(h)) r='tiktok';
+        else if(/google\./.test(h)) r='google';
+        else if(/bing\.|duckduckgo|yahoo\./.test(h)) r='search';
+        else if(/^t\.co$|twitter|x\.com/.test(h)) r='x';
+        else if(/youtube|youtu\.be/.test(h)) r='youtube';
+        else if(/linkedin|lnkd/.test(h)) r='linkedin';
+        else r=h;
+        r=String(r).toLowerCase().slice(0,40); sessionStorage.setItem('grit_src',r); return r;
+      }catch(_){return 'direct';}
+    })();
+    var w=Math.min(screen.width||innerWidth,innerWidth||9999);
+    var device=/iPad|Tablet/i.test(ua)||(w>=700&&w<1024&&'ontouchstart' in window)?'tablet':(w<700?'phone':'desktop');
+    var page=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/';
+    if(/^\/help/.test(page)) return noop;
+    var send=function(kind,label){
+      try{fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json'},
+        body:JSON.stringify({p_visitor:visitor,p_session:session,p_kind:kind,p_path:page,p_label:label||null,p_source:source,p_device:device})}).catch(noop);}catch(_){}
+    };
+    send('view');
+    document.addEventListener('click',function(e){
+      var el=e.target&&e.target.closest&&e.target.closest('a,button,[data-track]'); if(!el) return;
+      if(el.matches('button[type=submit]')) return; // sign-ups count when they go through
+      var label=el.getAttribute('data-track')||el.getAttribute('aria-label')||(el.textContent||'').replace(/\s+/g,' ').trim();
+      var href=el.getAttribute('href')||'';
+      if(/app\.projgrit\.com/.test(href)&&!el.getAttribute('data-track')) label='App: '+label;
+      if(/^(tel:|sms:)|988|help(\.html)?($|#)|crisistextline|samhsa|veteranscrisisline/i.test(href)) return;
+      send('click',label.slice(0,60)||href.slice(0,60)||'(no label)');
+    },{capture:true,passive:true});
+    return send;
+  }catch(_){return noop;}
+})();
+
 (function(){
   var root=document.documentElement; root.classList.add('js');
   /* Lock the screen-height unit once. Phone browsers grow and shrink the screen as their toolbar hides and shows;
@@ -218,6 +276,7 @@
             var o={}; fd.forEach(function(v,k){if(k!=='form-name') o[k]=v;});
             try{fetch('https://app.projgrit.com/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){});}catch(_){}
           }
+          gritTrack('signup',f.getAttribute('name')==='waitlist'?'Waitlist':f.getAttribute('name')==='events'?'Event updates':f.getAttribute('name')||'Form');
           f.reset(); f.classList.add('sent');
           msg.textContent=f.getAttribute('data-success')||'Got it. We will be in touch.';
           msg.setAttribute('tabindex','-1'); msg.focus({preventScroll:true});
