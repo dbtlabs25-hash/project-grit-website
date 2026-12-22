@@ -259,9 +259,21 @@ var gritTrack=(function(){
       i.addEventListener(ev,function(){ if(i.getAttribute('aria-invalid')) setErr(i,i.checkValidity()?'':errText(i)); });
       i.addEventListener('input',function(){ if(i.getAttribute('aria-invalid')&&i.checkValidity()) setErr(i,''); });
     });
+    // Bot check for the visit counter. Bots fill the hidden "company" box,
+    // or submit without a person ever touching the form. Those still see the
+    // normal thank-you, but nothing is sent and nothing is counted.
+    var touched=false, shownAt=Date.now();
+    ['keydown','pointerdown','touchstart','input'].forEach(function(t){f.addEventListener(t,function(){touched=true;},{passive:true});});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var msg=f.querySelector('.form-msg'), btn=f.querySelector('button[type=submit]');
+      var hp=f.querySelector('input[name=company]');
+      if((hp&&hp.value)||!touched||Date.now()-shownAt<2500){
+        f.reset(); f.classList.add('sent'); btn.disabled=true;
+        msg.textContent=f.getAttribute('data-success')||'Got it. We will be in touch.';
+        btn.textContent=btn.getAttribute('data-done')||'Sent';
+        return;
+      }
       var bad=fields.filter(function(i){var ok=i.checkValidity(); setErr(i,ok?'':errText(i)); return !ok;});
       if(bad.length){ msg.textContent=''; bad[0].focus(); return; }
       btn.disabled=true; btn.textContent='Sending...';
